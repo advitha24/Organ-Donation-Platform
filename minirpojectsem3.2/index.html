@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrganMatch  - Smart Organ Donation Platform</title>
+    <meta name="description" content="AI-powered organ donation platform with comprehensive medical compatibility testing">
+    <meta name="keywords" content="organ donation, transplant, medical compatibility, HLA matching, healthcare AI">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫀</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+           
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="#home" class="nav-link" data-magnetic><i class="fas fa-home"></i> Home</a>
+                    <a href="#compatibility" class="nav-link" data-magnetic><i class="fas fa-dna"></i> Compatibility</a>
+                    <a href="#testing" class="nav-link" data-magnetic><i class="fas fa-vial"></i> Testing</a>
+                    <a href="#transplant" class="nav-link" data-magnetic><i class="fas fa-procedures"></i> Transplant</a>
+                    <a href="#stats" class="nav-link" data-magnetic><i class="fas fa-chart-line"></i> Statistics</a>
+                    <a href="donor-registration.html" class="nav-link" data-magnetic><i class="fas fa-hand-holding-heart"></i> Become a Donor</a>
+                </div>
+               
+                <div class="nav-actions">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="emergency-btn" data-interactive>
+                        <i class="fas fa-ambulance"></i>
+                        <span>Emergency Match</span>
+                    </button>
+                </div>
+            </div>
+           
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+       
+        <div class="nav-indicator"></div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="medical-wave"></div>
+           
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>HIPAA Compliant • AI-Powered • Real-Time</span>
+                    </div>
+                   
+                    <h1 class="hero-title">
+                        <span class="title-line">Precision Organ</span>
+                        <span class="title-line">Matching Through</span>
+                        <span class="title-line advanced-match">Advanced Medical Compatibility Testing</span>
+                    </h1>
+                   
+                    <p class="hero-subtitle">
+                        Comprehensive crossmatch analysis covering 200+ biological parameters for optimal transplant outcomes
+                    </p>
+                   
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" data-target="99.7">0.0</div>
+                            <div class="stat-label">Match Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" data-target="48">0</div>
+                            <div class="stat-label">Testing Parameters</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" data-target="2.5">0</div>
+                            <div class="stat-label">Avg. Match Time (hrs)</div>
+                        </div>
+                    </div>
+                   
+                    <div class="hero-actions">
+                        <a href="donor-registration.html" class="primary-btn" data-interactive>
+                            <i class="fas fa-user-plus"></i>
+                            <span>Register as Donor</span>
+                            <div class="btn-hologram"></div>
+                        </a>
+                        <button class="secondary-btn" data-interactive id="learnMoreBtn">
+                            <i class="fas fa-book-medical"></i>
+                            <span>Learn About Testing</span>
+                        </button>
+                    </div>
+                </div>
+               
+                <div class="hero-visual">
+                    <div class="organ-hologram">
+                        <canvas id="heart-canvas"></canvas>
+                        <div class="hologram-info">
+                            <div class="info-item">
+                                <span class="label">Organ:</span>
+                                <span class="value">Heart</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Status:</span>
+                                <span class="value match">Compatible</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">HLA Match:</span>
+                                <span class="value">5/6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <div class="medical-indicators">
+                <div class="indicator active" data-test="abo" onclick="window.location.href='abo-blood-test.html'">
+                    <div class="indicator-icon"><i class="fas fa-tint"></i></div>
+                    <span>ABO Typing</span>
+                </div>
+                <div class="indicator" data-test="hla" onclick="window.location.href='hla-test.html'">
+                    <div class="indicator-icon"><i class="fas fa-dna"></i></div>
+                    <span>HLA Matching</span>
+                </div>
+                <div class="indicator" data-test="crossmatch" onclick="window.location.href='crossmatch-test.html'">
+                    <div class="indicator-icon"><i class="fas fa-crosshairs"></i></div>
+                    <span>Crossmatch</span>
+                </div>
+                <div class="indicator" data-test="infectious" onclick="window.location.href='hiv-test.html'">
+                    <div class="indicator-icon"><i class="fas fa-virus"></i></div>
+                    <span>Disease Screen</span>
+                </div>
+                <div class="indicator" data-test="organ" onclick="window.location.href='cardiac-test.html'">
+                    <div class="indicator-icon"><i class="fas fa-lungs"></i></div>
+                    <span>Organ Specific</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Compatibility Testing Section -->
+        <section class="testing-section" id="compatibility">
+            <div class="section-header">
+                <h2 class="section-title">Comprehensive Compatibility Testing</h2>
+                <p class="section-subtitle">Every transplant undergoes 48 essential medical tests</p>
+            </div>
+           
+            <div class="testing-grid">
+                <!-- Test Category 1: Blood & Tissue -->
+                <div class="test-category" data-category="blood">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Blood & Tissue Typing</h3>
+                        <span class="category-status active">Required</span>
+                    </div>
+                   
+                    <div class="test-list">
+                        <div class="test-item" data-test="abo" onclick="window.location.href='abo-blood-test.html'">
+                            <div class="test-icon"><i class="fas fa-droplet"></i></div>
+                            <div class="test-info">
+                                <h4>ABO Blood Group</h4>
+                                <p>Determines blood type compatibility</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 15 min</span>
+                                    <span class="detail"><i class="fas fa-vial"></i> Serology</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot success"></div>
+                                <span>Critical</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="rh" onclick="window.location.href='rh-factor-test.html'">
+                            <div class="test-icon"><i class="fas fa-plus-circle"></i></div>
+                            <div class="test-info">
+                                <h4>Rh Factor</h4>
+                                <p>Positive/Negative antigen presence</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 20 min</span>
+                                    <span class="detail"><i class="fas fa-dna"></i> Genetic</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot warning"></div>
+                                <span>Important</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="hla" onclick="window.location.href='hla-test.html'">
+                            <div class="test-icon"><i class="fas fa-dna"></i></div>
+                            <div class="test-info">
+                                <h4>HLA Typing (6 Antigens)</h4>
+                                <p>Human Leukocyte Antigen matching</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 4-6 hrs</span>
+                                    <span class="detail"><i class="fas fa-microscope"></i> Molecular</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot critical"></div>
+                                <span>Essential</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Test Category 2: Immunological -->
+                <div class="test-category" data-category="immune">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h3>Immunological Assessment</h3>
+                        <span class="category-status active">Required</span>
+                    </div>
+                   
+                    <div class="test-list">
+                        <div class="test-item" data-test="crossmatch" onclick="window.location.href='crossmatch-test.html'">
+                            <div class="test-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="test-info">
+                                <h4>Crossmatch Test</h4>
+                                <p>Detects donor-specific antibodies</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 3-4 hrs</span>
+                                    <span class="detail"><i class="fas fa-vial"></i> Flow Cytometry</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot critical"></div>
+                                <span>Critical</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="pra" onclick="window.location.href='pra-screening-test.html'">
+                            <div class="test-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="test-info">
+                                <h4>PRA Screening</h4>
+                                <p>Panel Reactive Antibody percentage</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 2 hrs</span>
+                                    <span class="detail"><i class="fas fa-percentage"></i> Serological</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot warning"></div>
+                                <span>Important</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="dsa" onclick="window.location.href='dsa-detection-test.html'">
+                            <div class="test-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="test-info">
+                                <h4>DSA Detection</h4>
+                                <p>Donor-Specific Antibody identification</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 6-8 hrs</span>
+                                    <span class="detail"><i class="fas fa-dna"></i> Molecular</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot critical"></div>
+                                <span>Essential</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Test Category 3: Infectious Diseases -->
+                <div class="test-category" data-category="infectious">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-virus"></i>
+                        </div>
+                        <h3>Infectious Disease Screening</h3>
+                        <span class="category-status active">Required</span>
+                    </div>
+                   
+                    <div class="test-list">
+                        <div class="test-item" data-test="hiv" onclick="window.location.href='hiv-test.html'">
+                            <div class="test-icon"><i class="fas fa-virus-slash"></i></div>
+                            <div class="test-info">
+                                <h4>HIV-1/HIV-2</h4>
+                                <p>Human Immunodeficiency Virus</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 1-2 hrs</span>
+                                    <span class="detail"><i class="fas fa-vial"></i> PCR/ELISA</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot critical"></div>
+                                <span>Mandatory</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="hepatitis" onclick="window.location.href='hepatitis-test.html'">
+                            <div class="test-icon"><i class="fas fa-liver"></i></div>
+                            <div class="test-info">
+                                <h4>Hepatitis B & C</h4>
+                                <p>Viral hepatitis screening</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 2-3 hrs</span>
+                                    <span class="detail"><i class="fas fa-dna"></i> Serology/PCR</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot critical"></div>
+                                <span>Mandatory</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="cmv" onclick="window.location.href='cmv-ebv-test.html'">
+                            <div class="test-icon"><i class="fas fa-bacteria"></i></div>
+                            <div class="test-info">
+                                <h4>CMV/EBV Status</h4>
+                                <p>Cytomegalovirus & Epstein-Barr</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 3-4 hrs</span>
+                                    <span class="detail"><i class="fas fa-vial"></i> Antibody/PCR</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot warning"></div>
+                                <span>Important</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Test Category 4: Organ Specific -->
+                <div class="test-category" data-category="organ">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Organ-Specific Testing</h3>
+                        <span class="category-status">Conditional</span>
+                    </div>
+                   
+                    <div class="test-list">
+                        <div class="test-item" data-test="cardiac" onclick="window.location.href='cardiac-test.html'">
+                            <div class="test-icon"><i class="fas fa-heartbeat"></i></div>
+                            <div class="test-info">
+                                <h4>Cardiac Assessment</h4>
+                                <p>Heart function & coronary arteries</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 2-3 hrs</span>
+                                    <span class="detail"><i class="fas fa-stethoscope"></i> Echo/ECG</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot info"></div>
+                                <span>Organ Specific</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="pulmonary" onclick="window.location.href='pulmonary-test.html'">
+                            <div class="test-icon"><i class="fas fa-wind"></i></div>
+                            <div class="test-info">
+                                <h4>Pulmonary Function</h4>
+                                <p>Lung capacity & gas exchange</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 1-2 hrs</span>
+                                    <span class="detail"><i class="fas fa-lungs"></i> Spirometry</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot info"></div>
+                                <span>Organ Specific</span>
+                            </div>
+                        </div>
+                       
+                        <div class="test-item" data-test="liver" onclick="window.location.href='liver-test.html'">
+                            <div class="test-icon"><i class="fas fa-liver"></i></div>
+                            <div class="test-info">
+                                <h4>Liver Function Panel</h4>
+                                <p>Enzymes, bilirubin, synthetic function</p>
+                                <div class="test-details">
+                                    <span class="detail"><i class="fas fa-clock"></i> 4-6 hrs</span>
+                                    <span class="detail"><i class="fas fa-vial"></i> Biochemical</span>
+                                </div>
+                            </div>
+                            <div class="test-status">
+                                <div class="status-dot info"></div>
+                                <span>Organ Specific</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- HLA Matching Visualization -->
+        <section class="hla-section" id="hla">
+            <div class="section-header">
+                <h2 class="section-title">HLA Matching Visualization</h2>
+                <p class="section-subtitle">6-Antigen matching determines transplant success probability</p>
+            </div>
+           
+            <div class="hla-container">
+                <div class="hla-visual">
+                    <div class="hla-molecule">
+                        <div class="molecule-core"></div>
+                        <div class="hla-antigen" data-antigen="A1" data-match="true">
+                            <span>A*01</span>
+                        </div>
+                        <div class="hla-antigen" data-antigen="A2" data-match="false">
+                            <span>A*02</span>
+                        </div>
+                        <div class="hla-antigen" data-antigen="B1" data-match="true">
+                            <span>B*07</span>
+                        </div>
+                        <div class="hla-antigen" data-antigen="B2" data-match="true">
+                            <span>B*08</span>
+                        </div>
+                        <div class="hla-antigen" data-antigen="DR1" data-match="true">
+                            <span>DR*15</span>
+                        </div>
+                        <div class="hla-antigen" data-antigen="DR2" data-match="true">
+                            <span>DR*04</span>
+                        </div>
+                    </div>
+                   
+                    <div class="match-info">
+                        <h3>Current Match: <span class="match-score">5/6</span></h3>
+                        <p>Excellent compatibility for kidney transplant</p>
+                       
+                        <div class="match-breakdown">
+                            <div class="breakdown-item">
+                                <span class="label">A Locus:</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 50%"></div>
+                                </div>
+                                <span class="value">1/2 match</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="label">B Locus:</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="value">2/2 match</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="label">DR Locus:</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="value">2/2 match</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="hla-data">
+                    <div class="data-card">
+                        <h4><i class="fas fa-chart-line"></i> Survival Probability</h4>
+                       <div class="survival-chart">
+                           <canvas id="survivalChart"></canvas>
+                       </div>
+                       <div class="survival-stats">
+                           <div class="stat">
+                               <span class="value">92%</span>
+                               <span class="label">1 Year</span>
+                           </div>
+                           <div class="stat">
+                               <span class="value">85%</span>
+                               <span class="label">5 Years</span>
+                           </div>
+                           <div class="stat">
+                               <span class="value">72%</span>
+                               <span class="label">10 Years</span>
+                           </div>
+                       </div>
+                   </div>
+                   
+                    <div class="data-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Rejection Risk</h4>
+                        <div class="risk-meter">
+                            <div class="meter-fill" style="height: 30%"></div>
+                            <div class="meter-labels">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                        <div class="risk-factors">
+                            <div class="factor">
+                                <i class="fas fa-check-circle"></i>
+                                <span>No DSA detected</span>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Low PRA (12%)</span>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>1 HLA mismatch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Crossmatch Simulation -->
+        <section class="crossmatch-section" id="crossmatch">
+            <div class="section-header">
+                <h2 class="section-title">Crossmatch Simulation</h2>
+                <p class="section-subtitle">Real-time antibody detection and compatibility analysis</p>
+            </div>
+           
+            <div class="crossmatch-container">
+                <div class="simulation-area">
+                    <div class="donor-sample">
+                        <h4><i class="fas fa-user-md"></i> Donor Cells</h4>
+                        <div class="sample-cells">
+                            <!-- Cells will be generated by JS -->
+                        </div>
+                    </div>
+                   
+                    <div class="antibody-solution">
+                        <h4><i class="fas fa-vial"></i> Recipient Serum</h4>
+                        <div class="antibody-particles">
+                            <!-- Antibodies will be generated by JS -->
+                        </div>
+                    </div>
+                   
+                    <div class="reaction-chamber">
+                        <h4><i class="fas fa-flask"></i> Reaction Chamber</h4>
+                        <div class="chamber-view">
+                            <div class="crossmatch-result">
+                                <span class="result-text">Crossmatch: Negative</span>
+                                <span class="result-detail">No donor-specific antibodies detected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="crossmatch-controls">
+                    <button class="control-btn" id="startCrossmatch">
+                        <i class="fas fa-play"></i>
+                        Start Crossmatch
+                    </button>
+                    <button class="control-btn secondary" id="addAntibody">
+                        <i class="fas fa-plus-circle"></i>
+                        Add Antibody
+                    </button>
+                    <button class="control-btn danger" id="resetCrossmatch">
+                        <i class="fas fa-redo"></i>
+                        Reset Test
+                    </button>
+                </div>
+               
+                <div class="crossmatch-results">
+                    <div class="result-card">
+                        <h4><i class="fas fa-check-circle"></i> Flow Cytometry</h4>
+                        <div class="result-value success">Negative</div>
+                        <p>No binding detected</p>
+                    </div>
+                    <div class="result-card">
+                        <h4><i class="fas fa-check-circle"></i> CDC Crossmatch</h4>
+                        <div class="result-value success">Negative</div>
+                        <p>No cytotoxicity observed</p>
+                    </div>
+                    <div class="result-card">
+                        <h4><i class="fas fa-dna"></i> Virtual Crossmatch</h4>
+                        <div class="result-value success">Compatible</div>
+                        <p>No predicted DSA</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Compatibility Dashboard -->
+        <section class="dashboard-section" id="dashboard">
+            <div class="section-header">
+                <h2 class="section-title">Compatibility Dashboard</h2>
+                <p class="section-subtitle">Real-time organ matching metrics and probabilities</p>
+            </div>
+           
+            <div class="dashboard-container">
+                <div class="dashboard-grid">
+                    <!-- Organ Compatibility Matrix -->
+                    <div class="dashboard-card wide">
+                        <div class="card-header">
+                            <h3><i class="fas fa-table"></i> Organ Compatibility Matrix</h3>
+                            <div class="card-actions">
+                                <button class="action-btn" data-organ="all">All Organs</button>
+                                <button class="action-btn" data-organ="kidney">Kidney</button>
+                                <button class="action-btn" data-organ="heart">Heart</button>
+                                <button class="action-btn" data-organ="liver">Liver</button>
+                            </div>
+                        </div>
+                        <div class="compatibility-matrix">
+                            <div class="matrix-header">
+                                <div class="header-cell">Parameter</div>
+                                <div class="header-cell">Donor A</div>
+                                <div class="header-cell">Donor B</div>
+                                <div class="header-cell">Donor C</div>
+                                <div class="header-cell">Donor D</div>
+                            </div>
+                            <div class="matrix-body">
+                                <!-- Rows will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Match Probability -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-percentage"></i> Match Probability</h3>
+                        <div class="probability-circle">
+                            <svg width="200" height="200" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+                                <circle class="probability-ring" cx="100" cy="100" r="90" stroke="url(#probabilityGradient)" stroke-width="10" fill="none" stroke-dasharray="565.48" stroke-dashoffset="113.1"/>
+                                <defs>
+                                    <linearGradient id="probabilityGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00a896"/>
+                                        <stop offset="100%" stop-color="#028090"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="probability-value">
+                                <span class="value">80%</span>
+                                <span class="label">Match Score</span>
+                            </div>
+                        </div>
+                        <div class="probability-details">
+                            <div class="detail">
+                                <span class="label">ABO:</span>
+                                <span class="value success">Compatible</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">HLA:</span>
+                                <span class="value warning">5/6 Match</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Crossmatch:</span>
+                                <span class="value success">Negative</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Urgency Status -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-clock"></i> Urgency Status</h3>
+                        <div class="urgency-indicator">
+                            <div class="urgency-level high">
+                                <div class="level-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div class="level-info">
+                                    <h4>Status 1A</h4>
+                                    <p>Highest Priority</p>
+                                </div>
+                                <div class="level-time">
+                                    <span class="time">72h</span>
+                                    <span class="label">Window</span>
+                                </div>
+                            </div>
+                           
+                            <div class="timeline">
+                                <div class="timeline-event">
+                                    <div class="event-dot completed"></div>
+                                    <div class="event-info">
+                                        <span class="event-title">Testing Complete</span>
+                                        <span class="event-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-event">
+                                    <div class="event-dot active"></div>
+                                    <div class="event-info">
+                                        <span class="event-title">Crossmatch Analysis</span>
+                                        <span class="event-time">In progress</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-event">
+                                    <div class="event-dot pending"></div>
+                                    <div class="event-info">
+                                        <span class="event-title">Final Review</span>
+                                        <span class="event-time">Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <!-- Geographic Compatibility -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Geographic Range</h3>
+                        <div class="geo-map">
+                            <div class="map-container">
+                                <!-- Simple map visualization -->
+                                <div class="map-center">
+                                    <div class="center-dot"></div>
+                                    <span class="center-label">Recipient</span>
+                                </div>
+                                <div class="map-donor" style="top: 30%; left: 40%;" data-distance="120">
+                                    <div class="donor-dot"></div>
+                                    <span class="donor-label">Donor A</span>
+                                </div>
+                                <div class="map-donor" style="top: 60%; left: 70%;" data-distance="280">
+                                    <div class="donor-dot"></div>
+                                    <span class="donor-label">Donor B</span>
+                                </div>
+                                <div class="map-donor" style="top: 40%; left: 20%;" data-distance="95">
+                                    <div class="donor-dot"></div>
+                                    <span class="donor-label">Donor C</span>
+                                </div>
+                            </div>
+                            <div class="geo-stats">
+                                <div class="geo-stat">
+                                    <span class="value">3</span>
+                                    <span class="label">Compatible Donors in 300km</span>
+                                </div>
+                                <div class="geo-stat">
+                                    <span class="value">95 km</span>
+                                    <span class="label">Nearest Match</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Statistics Section -->
+        <section class="stats-section" id="stats">
+            <div class="section-header">
+                <h2 class="section-title">Transplant Statistics</h2>
+                <p class="section-subtitle">Real-world outcomes and success rates</p>
+            </div>
+           
+            <div class="stats-container">
+                <div class="stats-charts">
+                    <div class="chart-card">
+                        <h4><i class="fas fa-kidneys"></i> Kidney Transplant Success</h4>
+                        <canvas id="kidneyChart"></canvas>
+                    </div>
+                   
+                    <div class="chart-card">
+                        <h4><i class="fas fa-heart"></i> Heart Transplant Survival</h4>
+                        <canvas id="heartChart"></canvas>
+                    </div>
+                   
+                    <div class="chart-card">
+                        <h4><i class="fas fa-lungs"></i> Lung Transplant Outcomes</h4>
+                        <canvas id="lungChart"></canvas>
+                    </div>
+                </div>
+               
+                <div class="stats-data">
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="data-value">123,847</div>
+                            <div class="data-label">Successful Transplants</div>
+                            <div class="data-trend up">+12% YoY</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">92.3%</div>
+                            <div class="data-label">1-Year Survival Rate</div>
+                            <div class="data-trend up">+2.1%</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">48</div>
+                            <div class="data-label">Avg. Testing Parameters</div>
+                            <div class="data-trend neutral">±0</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">2.5 hrs</div>
+                            <div class="data-label">Avg. Match Time</div>
+                            <div class="data-trend up">-30min</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Donor Call to Action -->
+        <section class="donor-section" id="donor">
+            <div class="section-header">
+                <h2 class="section-title">Ready to Save a Life?</h2>
+                <p class="section-subtitle">Join our donor registry and make a difference</p>
+            </div>
+           
+            <div class="donor-portal" style="max-width: 800px; margin: 0 auto;">
+                <div class="compatibility-report">
+                    <div class="emergency-alert" style="flex-direction: column; text-align: center; padding: 3rem;">
+                        <div class="alert-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Become an Organ Donor Today</h4>
+                            <p>Register in our database and potentially save multiple lives. Your information will be matched with patients in urgent need.</p>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                            <a href="donor-registration.html" class="alert-action" style="text-decoration: none;">
+                                <i class="fas fa-user-plus"></i>
+                                Register Now
+                            </a>
+                            <a href="#compatibility" class="secondary-btn" style="text-decoration: none;">
+                                <i class="fas fa-question-circle"></i>
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                   
+                    <div class="report-grid" style="margin-top: 2rem;">
+                        <div class="report-card">
+                            <h4><i class="fas fa-shield-alt"></i> Your Privacy Protected</h4>
+                            <p style="color: var(--text-secondary);">All medical information is encrypted and HIPAA compliant</p>
+                        </div>
+                        <div class="report-card">
+                            <h4><i class="fas fa-bell"></i> Instant Notifications</h4>
+                            <p style="color: var(--text-secondary);">Get SMS/email alerts when a match is found</p>
+                        </div>
+                        <div class="report-card">
+                            <h4><i class="fas fa-user-md"></i> Medical Support</h4>
+                            <p style="color: var(--text-secondary);">24/7 medical team support throughout the process</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="medical-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+       
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-heartbeat"></i> OrganMatch AI</h3>
+                    <p>Advanced AI-powered organ donation platform with comprehensive medical compatibility testing.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Research"><i class="fas fa-graduation-cap"></i></a>
+                    </div>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Medical Resources</h4>
+                    <ul>
+                        <li><a href="abo-blood-test.html"><i class="fas fa-tint"></i> ABO Testing</a></li>
+                        <li><a href="hla-test.html"><i class="fas fa-dna"></i> HLA Database</a></li>
+                        <li><a href="crossmatch-test.html"><i class="fas fa-crosshairs"></i> Crossmatch Info</a></li>
+                        <li><a href="donor-registration.html"><i class="fas fa-user-plus"></i> Donor Registration</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#compatibility"><i class="fas fa-dna"></i> Compatibility</a></li>
+                        <li><a href="#testing"><i class="fas fa-vial"></i> Testing</a></li>
+                        <li><a href="donor-registration.html"><i class="fas fa-hand-holding-heart"></i> Become a Donor</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Contact & Support</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> Emergency: 1-800-ORGAN-MATCH</li>
+                        <li><i class="fas fa-envelope"></i> support@organmatch.ai</li>
+                        <li><i class="fas fa-hospital"></i> Hospital Network</li>
+                        <li><i class="fas fa-shield-alt"></i> Privacy & Security</li>
+                    </ul>
+                </div>
+            </div>
+           
+            <div class="footer-bottom">
+                <div class="compliance-badges">
+                    <span class="badge"><i class="fas fa-shield-alt"></i> HIPAA Compliant</span>
+                    <span class="badge"><i class="fas fa-lock"></i> Encrypted</span>
+                    <span class="badge"><i class="fas fa-user-md"></i> Medical Grade</span>
+                </div>
+               
+                <div class="copyright">
+                    <p>&copy; 2024 OrganMatch AI. All rights reserved. Medical data simulated for demonstration purposes.</p>
+                    <p class="disclaimer">This platform is for educational purposes only. Consult medical professionals for actual organ donation procedures.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+   
+    <script>
+        // Main Application Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle
+            const themeToggle = document.querySelector('.theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+           
+            document.documentElement.setAttribute('data-theme', currentTheme);
+           
+            themeToggle.addEventListener('click', () => {
+                const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+           
+            // Counter Animation
+            const counters = document.querySelectorAll('.stat-value[data-target]');
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const startTime = Date.now();
+                const startValue = 0;
+                const isDecimal = target.toString().includes('.');
+               
+                const updateCounter = () => {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const currentValue = startValue + (target - startValue) * progress;
+                   
+                    if (isDecimal) {
+                        counter.textContent = currentValue.toFixed(1);
+                    } else {
+                        counter.textContent = Math.floor(currentValue).toLocaleString();
+                    }
+                   
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        if (isDecimal) {
+                            counter.textContent = target.toFixed(1);
+                        } else {
+                            counter.textContent = target.toLocaleString();
+                        }
+                    }
+                };
+               
+                updateCounter();
+            });
+           
+            // Learn More Button
+            document.getElementById('learnMoreBtn').addEventListener('click', () => {
+                document.querySelector('#compatibility').scrollIntoView({ behavior: 'smooth' });
+            });
+           
+            // Emergency Button
+            document.querySelector('.emergency-btn').addEventListener('click', () => {
+                window.location.href = 'donor-registration.html';
+            });
+           
+            // Initialize test item animations
+            document.querySelectorAll('.test-item').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'translateX(5px)';
+                    item.style.boxShadow = '0 10px 20px rgba(0, 168, 150, 0.2)';
+                });
+               
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translateX(0)';
+                    item.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+   
+    <!-- Simple 3D Heart Animation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('heart-canvas');
+            if (!canvas) return;
+           
+            // Create a simple animated heart using CSS
+            canvas.style.background = 'radial-gradient(circle, rgba(255,0,51,0.2) 0%, rgba(255,0,51,0.1) 70%, transparent 100%)';
+            canvas.style.display = 'flex';
+            canvas.style.alignItems = 'center';
+            canvas.style.justifyContent = 'center';
+           
+            const heartIcon = document.createElement('div');
+            heartIcon.innerHTML = '❤️';
+            heartIcon.style.fontSize = '80px';
+            heartIcon.style.animation = 'pulse 2s infinite';
+           
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0%, 100% { transform: scale(1); opacity: 1; }
+                    50% { transform: scale(1.1); opacity: 0.8; }
+                }
+            `;
+            document.head.appendChild(style);
+           
+            canvas.innerHTML = '';
+            canvas.appendChild(heartIcon);
+        });
+    </script>
+</body>
+</html>

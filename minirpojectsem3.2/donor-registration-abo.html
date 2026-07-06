@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABO Blood Donor Registration - OrganMatch </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .registration-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+
+
+        .registration-form {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-elevation-medium);
+        }
+
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.1);
+        }
+
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+
+        .submit-btn {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--transition-normal);
+        }
+
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 150, 0.3);
+        }
+
+
+        .test-specific-info {
+            background: rgba(0, 168, 150, 0.05);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+
+        .test-specific-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            flex-direction: column;
+        }
+
+
+        .loading-screen.active {
+            display: flex;
+        }
+
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+
+        .match-found,
+        .no-match {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid;
+            display: none;
+        }
+
+
+        .match-found {
+            border-color: var(--success);
+            background: rgba(40, 167, 69, 0.05);
+        }
+
+
+        .no-match {
+            border-color: var(--warning);
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+
+        .match-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+
+        .match-header i {
+            font-size: 2rem;
+        }
+
+
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+
+        .detail-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+
+        .detail-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        .test-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+
+        .blood-type-display {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+
+        .blood-type-card {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 4px solid;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+
+        .blood-type-card.selected {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px currentColor;
+        }
+
+
+        .blood-o-plus {
+            background: rgba(220, 53, 69, 0.1);
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+
+        .blood-o-minus {
+            background: rgba(220, 53, 69, 0.2);
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+
+        .blood-a-plus {
+            background: rgba(0, 123, 255, 0.1);
+            border-color: #007bff;
+            color: #007bff;
+        }
+
+
+        .blood-a-minus {
+            background: rgba(0, 123, 255, 0.2);
+            border-color: #007bff;
+            color: #007bff;
+        }
+
+
+        .blood-b-plus {
+            background: rgba(40, 167, 69, 0.1);
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+
+        .blood-b-minus {
+            background: rgba(40, 167, 69, 0.2);
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+
+        .blood-ab-plus {
+            background: rgba(111, 66, 193, 0.1);
+            border-color: #6f42c1;
+            color: #6f42c1;
+        }
+
+
+        .blood-ab-minus {
+            background: rgba(111, 66, 193, 0.2);
+            border-color: #6f42c1;
+            color: #6f42c1;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+
+
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="abo-blood-test.html" class="nav-link"><i class="fas fa-arrow-left"></i> Back to ABO
+                        Test</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Registration Form -->
+    <div class="registration-container">
+        <div class="section-header">
+            <div class="test-type-badge">
+                <i class="fas fa-tint"></i>
+                ABO Blood Type Donor Registration
+            </div>
+            <h2 class="section-title">Blood Donor Registration Form</h2>
+            <p class="section-subtitle">Register as a blood donor for ABO compatibility matching</p>
+        </div>
+
+
+        <div class="test-specific-info">
+            <h4><i class="fas fa-info-circle"></i> About ABO Blood Donation</h4>
+            <p>Your blood type information is crucial for matching with recipients. Different blood types can save
+                different numbers of lives:</p>
+            <ul style="color: var(--text-secondary); margin-top: 0.5rem; padding-left: 1.5rem;">
+                <li><strong>O-:</strong> Universal donor - can donate to anyone</li>
+                <li><strong>O+:</strong> Can donate to O+, A+, B+, AB+</li>
+                <li><strong>A-:</strong> Can donate to A-, A+, AB-, AB+</li>
+                <li><strong>B-:</strong> Can donate to B-, B+, AB-, AB+</li>
+                <li><strong>AB+:</strong> Universal recipient - can receive from anyone</li>
+            </ul>
+        </div>
+
+
+        <form id="aboDonorRegistration" class="registration-form">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age" class="required">Age</label>
+                        <input type="number" id="age" name="age" required min="18" max="65" placeholder="30">
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender" class="required">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight" class="required">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="50" max="150" placeholder="70">
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Blood Type Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-tint"></i> Blood Type Information</h3>
+
+
+                <div class="form-group">
+                    <label class="required">Select Your Blood Type</label>
+                    <div class="blood-type-display">
+                        <div class="blood-type-card blood-o-plus" data-type="O+">
+                            O+
+                        </div>
+                        <div class="blood-type-card blood-a-plus" data-type="A+">
+                            A+
+                        </div>
+                        <div class="blood-type-card blood-b-plus" data-type="B+">
+                            B+
+                        </div>
+                        <div class="blood-type-card blood-ab-plus" data-type="AB+">
+                            AB+
+                        </div>
+                    </div>
+                    <div class="blood-type-display">
+                        <div class="blood-type-card blood-o-minus" data-type="O-">
+                            O-
+                        </div>
+                        <div class="blood-type-card blood-a-minus" data-type="A-">
+                            A-
+                        </div>
+                        <div class="blood-type-card blood-b-minus" data-type="B-">
+                            B-
+                        </div>
+                        <div class="blood-type-card blood-ab-minus" data-type="AB-">
+                            AB-
+                        </div>
+                    </div>
+                    <input type="hidden" id="bloodType" name="bloodType" required>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lastDonation" class="required">Last Blood Donation Date</label>
+                        <input type="date" id="lastDonation" name="lastDonation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="donationFrequency">How often do you donate blood?</label>
+                        <select id="donationFrequency" name="donationFrequency">
+                            <option value="">Select Frequency</option>
+                            <option value="never">Never donated before</option>
+                            <option value="rarely">Rarely (once a year)</option>
+                            <option value="regular">Regular (every 3-6 months)</option>
+                            <option value="frequent">Frequent (every 2-3 months)</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="hemoglobinLevel">Recent Hemoglobin Level (g/dL)</label>
+                    <input type="number" id="hemoglobinLevel" name="hemoglobinLevel" min="10" max="20" step="0.1"
+                        placeholder="13.5">
+                    <small style="color: var(--text-tertiary); font-size: 0.85rem;">Normal range: 12.0-16.0 g/dL for
+                        women, 13.5-17.5 g/dL for men</small>
+                </div>
+            </div>
+
+
+            <!-- Medical History - Blood Specific -->
+            <div class="form-section">
+                <h3><i class="fas fa-heartbeat"></i> Medical History (Blood Donation)</h3>
+
+
+                <div class="form-group">
+                    <label class="required">Have you had any of the following?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_anemia" name="medicalHistory[]" value="anemia">
+                            <label for="history_anemia">Anemia or low iron</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_transfusion" name="medicalHistory[]" value="transfusion">
+                            <label for="history_transfusion">Blood transfusion in last 12 months</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_surgery" name="medicalHistory[]" value="surgery">
+                            <label for="history_surgery">Major surgery in last 6 months</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_tattoo" name="medicalHistory[]" value="tattoo">
+                            <label for="history_tattoo">Tattoo/piercing in last 4 months</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_travel" name="medicalHistory[]" value="travel">
+                            <label for="history_travel">Travel to malaria-endemic area</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_pregnancy" name="medicalHistory[]" value="pregnancy">
+                            <label for="history_pregnancy">Pregnancy or breastfeeding</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="currentMedications">Current Medications</label>
+                    <textarea id="currentMedications" name="currentMedications" rows="3"
+                        placeholder="List any medications you're currently taking"></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="allergies">Known Allergies</label>
+                    <input type="text" id="allergies" name="allergies" placeholder="List any known allergies">
+                </div>
+            </div>
+
+
+            <!-- Emergency Contact -->
+            <div class="form-section">
+                <h3><i class="fas fa-phone"></i> Contact Information</h3>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address" class="required">Address</label>
+                        <input type="text" id="address" name="address" required
+                            placeholder="123 Main St, City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="text" id="emergencyContact" name="emergencyContact"
+                            placeholder="Name and phone number">
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Availability -->
+            <div class="form-section">
+                <h3><i class="fas fa-calendar"></i> Donation Availability</h3>
+
+
+                <div class="form-group">
+                    <label for="preferredLocation">Preferred Donation Location</label>
+                    <select id="preferredLocation" name="preferredLocation">
+                        <option value="">Select Preferred Location</option>
+                        <option value="hospital">Hospital Blood Bank</option>
+                        <option value="clinic">Blood Donation Clinic</option>
+                        <option value="mobile">Mobile Blood Drive</option>
+                        <option value="any">Any Available Location</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="required">When are you available for donation?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_weekdays" name="availability[]" value="weekdays">
+                            <label for="avail_weekdays">Weekdays (9AM-5PM)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_evenings" name="availability[]" value="evenings">
+                            <label for="avail_evenings">Evenings (5PM-9PM)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_weekends" name="availability[]" value="weekends">
+                            <label for="avail_weekends">Weekends</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_emergency" name="availability[]" value="emergency">
+                            <label for="avail_emergency">Emergency Situations Only</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="maxDistance">Maximum Travel Distance (km)</label>
+                    <select id="maxDistance" name="maxDistance">
+                        <option value="10">Within 10 km</option>
+                        <option value="25" selected>Within 25 km</option>
+                        <option value="50">Within 50 km</option>
+                        <option value="100">Within 100 km</option>
+                        <option value="any">Any distance</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <!-- Consent Section -->
+            <div class="form-section">
+                <h3><i class="fas fa-file-signature"></i> Consent & Agreement</h3>
+
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentMedical" name="consentMedical" required>
+                        <label for="consentMedical" class="required">
+                            I consent to blood testing and donation procedures
+                        </label>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentContact" name="consentContact" required>
+                        <label for="consentContact" class="required">
+                            I agree to be contacted when my blood type is needed
+                        </label>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentData" name="consentData" required>
+                        <label for="consentData" class="required">
+                            I agree to my data being used for blood matching purposes
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-search"></i>
+                    Register as Blood Donor
+                </button>
+            </div>
+        </form>
+
+
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Searching for Blood Type Matches...</h3>
+                <p>Please wait while we match your blood type with patients in need</p>
+            </div>
+        </div>
+
+
+        <!-- Match Found Section -->
+        <div class="match-found" id="matchFound">
+            <div class="match-header">
+                <i class="fas fa-heart-circle-check" style="color: var(--success);"></i>
+                <div>
+                    <h2>🎉 Blood Match Found!</h2>
+                    <p>Your blood type matches urgent patient needs</p>
+                </div>
+            </div>
+
+
+            <div id="matchDetails">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button class="submit-btn" id="scheduleDonation">
+                    <i class="fas fa-calendar-check"></i>
+                    Schedule Blood Donation
+                </button>
+                <button class="secondary-btn" id="saveDetails">
+                    <i class="fas fa-download"></i>
+                    Save Match Details
+                </button>
+            </div>
+        </div>
+
+
+        <!-- No Match Section -->
+        <div class="no-match" id="noMatch">
+            <div class="match-header">
+                <i class="fas fa-clock" style="color: var(--warning);"></i>
+                <div>
+                    <h2>⏳ Added to Blood Donor Registry</h2>
+                    <p>Your blood type information has been registered</p>
+                </div>
+            </div>
+
+
+            <div class="detail-card">
+                <h4>Next Steps</h4>
+                <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 1.5rem;">
+                    <li>You are now registered in our blood donor database</li>
+                    <li>We will contact you when your blood type is needed</li>
+                    <li>Consider regular blood donation every 3-6 months</li>
+                    <li>Keep your contact information updated</li>
+                    <li>Maintain healthy iron levels for donation readiness</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Blood Donation Database -->
+    <script>
+        // Sample patient database needing blood
+        const bloodPatients = [
+            {
+                id: "BLOOD001",
+                name: "Michael Chen",
+                age: 42,
+                bloodType: "O+",
+                neededFor: "Heart transplant surgery",
+                urgency: "Critical",
+                hospital: "NYC Medical Center",
+                requiredUnits: 4,
+                matchPriority: "High",
+                contact: "Dr. Smith - (555) 123-4567",
+                deadline: "48 hours"
+            },
+            {
+                id: "BLOOD002",
+                name: "Sarah Johnson",
+                age: 28,
+                bloodType: "A-",
+                neededFor: "Childbirth complication",
+                urgency: "Emergency",
+                hospital: "LA Women's Hospital",
+                requiredUnits: 2,
+                matchPriority: "Very High",
+                contact: "Dr. Lee - (555) 987-6543",
+                deadline: "24 hours"
+            },
+            {
+                id: "BLOOD003",
+                name: "Robert Williams",
+                age: 55,
+                bloodType: "B+",
+                neededFor: "Liver transplant",
+                urgency: "High",
+                hospital: "Chicago General",
+                requiredUnits: 6,
+                matchPriority: "High",
+                contact: "Dr. Wilson - (555) 456-7890",
+                deadline: "72 hours"
+            },
+            {
+                id: "BLOOD004",
+                name: "Lisa Brown",
+                age: 35,
+                bloodType: "AB+",
+                neededFor: "Cancer treatment",
+                urgency: "Medium",
+                hospital: "Houston Cancer Center",
+                requiredUnits: 3,
+                matchPriority: "Medium",
+                contact: "Dr. Garcia - (555) 234-5678",
+                deadline: "1 week"
+            },
+            {
+                id: "BLOOD005",
+                name: "David Miller",
+                age: 48,
+                bloodType: "O-",
+                neededFor: "Trauma surgery",
+                urgency: "Critical",
+                hospital: "Miami Trauma Center",
+                requiredUnits: 8,
+                matchPriority: "Very High",
+                contact: "Dr. Martinez - (555) 345-6789",
+                deadline: "12 hours"
+            }
+        ];
+
+
+        // Blood type compatibility matrix
+        const bloodCompatibility = {
+            'O-': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+            'O+': ['O+', 'A+', 'B+', 'AB+'],
+            'A-': ['A-', 'A+', 'AB-', 'AB+'],
+            'A+': ['A+', 'AB+'],
+            'B-': ['B-', 'B+', 'AB-', 'AB+'],
+            'B+': ['B+', 'AB+'],
+            'AB-': ['AB-', 'AB+'],
+            'AB+': ['AB+']
+        };
+
+
+        // Blood type selection
+        document.querySelectorAll('.blood-type-card').forEach(card => {
+            card.addEventListener('click', function () {
+                // Remove selected class from all cards
+                document.querySelectorAll('.blood-type-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+
+
+                // Add selected class to clicked card
+                this.classList.add('selected');
+
+
+                // Update hidden input
+                document.getElementById('bloodType').value = this.dataset.type;
+
+
+                // Show compatibility info
+                showBloodTypeInfo(this.dataset.type);
+            });
+        });
+
+
+        function showBloodTypeInfo(bloodType) {
+            const compatibleTypes = bloodCompatibility[bloodType];
+            const infoCard = document.createElement('div');
+            infoCard.className = 'detail-card';
+            infoCard.innerHTML = `
+                <h4>Blood Type ${bloodType} Information</h4>
+                <p><strong>Can donate to:</strong> ${compatibleTypes.join(', ')}</p>
+                <p><strong>Can receive from:</strong> ${getReceivableTypes(bloodType).join(', ')}</p>
+                <p><strong>Population:</strong> ${getPopulationPercentage(bloodType)}% of population</p>
+            `;
+
+
+            // Remove existing info if any
+            const existingInfo = document.querySelector('.blood-type-info');
+            if (existingInfo) existingInfo.remove();
+
+
+            infoCard.classList.add('blood-type-info');
+            document.querySelector('[for="bloodType"]').after(infoCard);
+        }
+
+
+        function getReceivableTypes(bloodType) {
+            const receivable = [];
+            for (const [donorType, recipients] of Object.entries(bloodCompatibility)) {
+                if (recipients.includes(bloodType)) {
+                    receivable.push(donorType);
+                }
+            }
+            return receivable;
+        }
+
+
+        function getPopulationPercentage(bloodType) {
+            const percentages = {
+                'O+': 37.4, 'A+': 35.7, 'B+': 8.5, 'AB+': 3.4,
+                'O-': 6.6, 'A-': 6.3, 'B-': 1.5, 'AB-': 0.6
+            };
+            return percentages[bloodType] || 0;
+        }
+
+
+        // Form submission handler
+        document.getElementById('aboDonorRegistration').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+
+            // Collect form data
+            const formData = {
+                testType: 'ABO Blood Test',
+                name: document.getElementById('fullName').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                bloodType: document.getElementById('bloodType').value,
+                weight: parseFloat(document.getElementById('weight').value),
+                lastDonation: document.getElementById('lastDonation').value,
+                donationFrequency: document.getElementById('donationFrequency').value,
+                hemoglobinLevel: document.getElementById('hemoglobinLevel').value,
+                medicalHistory: Array.from(document.querySelectorAll('input[name="medicalHistory[]"]:checked')).map(cb => cb.value),
+                medications: document.getElementById('currentMedications').value,
+                allergies: document.getElementById('allergies').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                emergencyContact: document.getElementById('emergencyContact').value,
+                preferredLocation: document.getElementById('preferredLocation').value,
+                availability: Array.from(document.querySelectorAll('input[name="availability[]"]:checked')).map(cb => cb.value),
+                maxDistance: document.getElementById('maxDistance').value,
+                timestamp: new Date().toISOString()
+            };
+
+
+            // Validate blood type selection
+            if (!formData.bloodType) {
+                alert('Please select your blood type.');
+                return;
+            }
+
+
+            // Validate weight for blood donation
+            if (formData.weight < 50) {
+                alert('Minimum weight for blood donation is 50 kg.');
+                return;
+            }
+
+
+            // Show loading screen
+            document.getElementById('loadingScreen').classList.add('active');
+
+
+            // Hide previous results
+            document.getElementById('matchFound').style.display = 'none';
+            document.getElementById('noMatch').style.display = 'none';
+
+
+            // Simulate searching for blood matches
+            setTimeout(() => {
+                const matches = findBloodMatches(formData.bloodType);
+
+
+                // Hide loading screen
+                document.getElementById('loadingScreen').classList.remove('active');
+
+
+                if (matches.length > 0) {
+                    displayBloodMatches(matches, formData);
+                } else {
+                    displayNoBloodMatch(formData);
+                }
+
+
+                // Store donor data
+                saveBloodDonorData(formData);
+
+
+            }, 2000);
+        });
+
+
+        function findBloodMatches(donorBloodType) {
+            const matches = [];
+
+
+            bloodPatients.forEach(patient => {
+                if (bloodCompatibility[donorBloodType].includes(patient.bloodType)) {
+                    const matchScore = calculateBloodMatchScore(donorBloodType, patient);
+                    matches.push({
+                        patient,
+                        matchScore,
+                        compatibility: getCompatibilityLevel(matchScore)
+                    });
+                }
+            });
+
+
+            // Sort by urgency and match score
+            matches.sort((a, b) => {
+                const urgencyOrder = { 'Critical': 3, 'Emergency': 4, 'High': 2, 'Medium': 1 };
+                if (urgencyOrder[b.patient.urgency] !== urgencyOrder[a.patient.urgency]) {
+                    return urgencyOrder[b.patient.urgency] - urgencyOrder[a.patient.urgency];
+                }
+                return b.matchScore - a.matchScore;
+            });
+
+
+            return matches.slice(0, 3); // Return top 3 matches
+        }
+
+
+        function calculateBloodMatchScore(donorBloodType, patient) {
+            let score = 0;
+
+
+            // Base score for compatibility
+            score += 60;
+
+
+            // Urgency bonus
+            const urgencyBonus = {
+                'Critical': 30,
+                'Emergency': 40,
+                'High': 20,
+                'Medium': 10
+            };
+            score += urgencyBonus[patient.urgency] || 0;
+
+
+            // Universal donor bonus
+            if (donorBloodType === 'O-') score += 20;
+            if (donorBloodType === 'O+') score += 10;
+
+
+            // Rare blood type bonus
+            const rareTypes = ['AB-', 'B-', 'A-'];
+            if (rareTypes.includes(donorBloodType)) score += 15;
+
+
+            return Math.min(100, score);
+        }
+
+
+        function getCompatibilityLevel(score) {
+            if (score >= 90) return 'Excellent';
+            if (score >= 80) return 'Very Good';
+            if (score >= 70) return 'Good';
+            if (score >= 60) return 'Acceptable';
+            return 'Marginal';
+        }
+
+
+        function displayBloodMatches(matches, donorData) {
+            const matchContainer = document.getElementById('matchDetails');
+            let html = '';
+
+
+            matches.forEach((match, index) => {
+                const patient = match.patient;
+                html += `
+                    <div class="match-details">
+                        <div class="detail-card">
+                            <h4>Patient Information</h4>
+                            <p><strong>Name:</strong> ${patient.name}</p>
+                            <p><strong>Age:</strong> ${patient.age} years</p>
+                            <p><strong>Blood Type Needed:</strong> <span style="color: var(--danger); font-weight: 800;">${patient.bloodType}</span></p>
+                            <p><strong>Required Units:</strong> ${patient.requiredUnits}</p>
+                            <p><strong>For:</strong> ${patient.neededFor}</p>
+                        </div>
+                       
+                        <div class="detail-card">
+                            <h4>Medical Details
+                                                        <h4>Medical Details</h4>
+                            <p><strong>Urgency:</strong> <span class="urgency-${patient.urgency.toLowerCase()}">${patient.urgency}</span></p>
+                            <p><strong>Hospital:</strong> ${patient.hospital}</p>
+                            <p><strong>Deadline:</strong> ${patient.deadline}</p>
+                            <p><strong>Contact:</strong> ${patient.contact}</p>
+                            <p><strong>Patient ID:</strong> ${patient.id}</p>
+                        </div>
+                       
+                        <div class="detail-card">
+                            <h4>Match Information</h4>
+                            <p><strong>Match Score:</strong> ${match.matchScore}/100</p>
+                            <p><strong>Compatibility:</strong> ${match.compatibility}</p>
+                            <p><strong>Priority:</strong> ${patient.matchPriority}</p>
+                            <p><strong>Your Blood Type:</strong> <span style="color: var(--primary); font-weight: 800;">${donorData.bloodType}</span></p>
+                            <p><strong>Status:</strong> <span style="color: var(--success);">✅ Compatible</span></p>
+                        </div>
+                    </div>
+                   
+                    ${index < matches.length - 1 ? '<hr style="margin: 2rem 0; border-color: var(--border-color);">' : ''}
+                `;
+            });
+
+
+            matchContainer.innerHTML = html;
+            document.getElementById('matchFound').style.display = 'block';
+
+
+            // Add urgency styling
+            addUrgencyStyles();
+
+
+            // Scroll to results
+            document.getElementById('matchFound').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        function displayNoBloodMatch(donorData) {
+            // Store donor in registry
+            const donorRegistry = JSON.parse(localStorage.getItem('bloodDonorRegistry') || '[]');
+            donorRegistry.push({
+                ...donorData,
+                registrationDate: new Date().toISOString(),
+                status: 'active',
+                donationsCount: 0
+            });
+            localStorage.setItem('bloodDonorRegistry', JSON.stringify(donorRegistry));
+
+
+            // Show no match message with specific info
+            const noMatchDiv = document.getElementById('noMatch');
+
+
+            // Add blood type specific message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'detail-card';
+            messageDiv.innerHTML = `
+                <h4>Your Blood Type: ${donorData.bloodType}</h4>
+                <p><strong>Demand Level:</strong> ${getBloodTypeDemand(donorData.bloodType)}</p>
+                <p><strong>Estimated Wait Time:</strong> ${getEstimatedWaitTime(donorData.bloodType)}</p>
+                <p><strong>Donor ID:</strong> BLOOD-${Date.now().toString().slice(-8)}</p>
+            `;
+
+
+            noMatchDiv.querySelector('.detail-card').after(messageDiv);
+            noMatchDiv.style.display = 'block';
+
+
+            // Scroll to results
+            noMatchDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        function getBloodTypeDemand(bloodType) {
+            const demandLevels = {
+                'O-': 'Very High',
+                'O+': 'High',
+                'A-': 'Medium',
+                'A+': 'Medium',
+                'B-': 'Low',
+                'B+': 'Low',
+                'AB-': 'Very Low',
+                'AB+': 'Low'
+            };
+            return demandLevels[bloodType] || 'Medium';
+        }
+
+
+        function getEstimatedWaitTime(bloodType) {
+            const waitTimes = {
+                'O-': '1-7 days',
+                'O+': '1-2 weeks',
+                'A-': '2-3 weeks',
+                'A+': '2-4 weeks',
+                'B-': '3-6 weeks',
+                'B+': '4-8 weeks',
+                'AB-': '6-12 weeks',
+                'AB+': '4-8 weeks'
+            };
+            return waitTimes[bloodType] || '2-4 weeks';
+        }
+
+
+        function saveBloodDonorData(donorData) {
+            // In a real application, this would send data to a server
+            console.log('Blood donor data saved:', donorData);
+
+
+            // Store locally for demo purposes
+            localStorage.setItem('lastBloodDonor', JSON.stringify(donorData));
+            localStorage.setItem('lastBloodDonationDate', new Date().toISOString());
+
+
+            // Update donor count
+            const donorCount = parseInt(localStorage.getItem('bloodDonorCount') || '0') + 1;
+            localStorage.setItem('bloodDonorCount', donorCount.toString());
+        }
+
+
+        function addUrgencyStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .urgency-critical { color: #dc3545 !important; font-weight: 700; }
+                .urgency-emergency { color: #fd7e14 !important; font-weight: 700; }
+                .urgency-high { color: #ffc107 !important; font-weight: 700; }
+                .urgency-medium { color: #20c997 !important; font-weight: 600; }
+            `;
+            document.head.appendChild(style);
+        }
+
+
+        // Set minimum date for last donation (must be at least 56 days ago for blood donation)
+        window.addEventListener('DOMContentLoaded', function () {
+            const lastDonationInput = document.getElementById('lastDonation');
+            const today = new Date();
+            const minDate = new Date();
+            minDate.setDate(today.getDate() - 365); // Allow up to 1 year ago
+            const maxDate = new Date();
+            maxDate.setDate(today.getDate() - 56); // Minimum 56 days between donations
+
+
+            lastDonationInput.max = today.toISOString().split('T')[0];
+            lastDonationInput.min = minDate.toISOString().split('T')[0];
+
+
+            // Set default to 3 months ago if never donated
+            const defaultDate = new Date();
+            defaultDate.setMonth(defaultDate.getMonth() - 3);
+            lastDonationInput.value = defaultDate.toISOString().split('T')[0];
+
+
+            // Add form validation
+            setupFormValidation();
+
+
+            // Auto-select first blood type
+            document.querySelector('.blood-type-card').click();
+        });
+
+
+        function setupFormValidation() {
+            const form = document.getElementById('aboDonorRegistration');
+
+
+            form.addEventListener('input', function (e) {
+                if (e.target.hasAttribute('required')) {
+                    validateField(e.target);
+                }
+            });
+
+
+            form.addEventListener('change', function (e) {
+                if (e.target.id === 'age') {
+                    const age = parseInt(e.target.value);
+                    if (age < 18 || age > 65) {
+                        showFieldError(e.target, 'Age must be between 18 and 65 for blood donation');
+                    } else {
+                        clearFieldError(e.target);
+                    }
+                }
+
+
+                if (e.target.id === 'weight') {
+                    const weight = parseFloat(e.target.value);
+                    if (weight < 50) {
+                        showFieldError(e.target, 'Minimum weight for blood donation is 50 kg');
+                    } else {
+                        clearFieldError(e.target);
+                    }
+                }
+            });
+        }
+
+
+        function validateField(field) {
+            if (!field.value.trim()) {
+                showFieldError(field, 'This field is required');
+                return false;
+            }
+            clearFieldError(field);
+            return true;
+        }
+
+
+        function showFieldError(field, message) {
+            clearFieldError(field);
+
+
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'field-error';
+            errorDiv.style.cssText = `
+                color: var(--danger);
+                font-size: 0.85rem;
+                margin-top: 0.25rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            `;
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+
+
+            field.parentNode.appendChild(errorDiv);
+            field.style.borderColor = 'var(--danger)';
+        }
+
+
+        function clearFieldError(field) {
+            const errorDiv = field.parentNode.querySelector('.field-error');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+            field.style.borderColor = '';
+        }
+
+
+        // Add button event listeners
+        document.getElementById('scheduleDonation')?.addEventListener('click', function () {
+            alert('Thank you! You will be redirected to the donation scheduling system. In a real application, this would integrate with a scheduling API.');
+            // In a real app, this would redirect to scheduling page or open modal
+        });
+
+
+        document.getElementById('saveDetails')?.addEventListener('click', function () {
+            // Create a downloadable version of the match details
+            const matchDetails = document.getElementById('matchDetails').innerText;
+            const donorData = JSON.parse(localStorage.getItem('lastBloodDonor') || '{}');
+
+
+            const content = `
+BLOOD DONOR MATCH DETAILS
+=========================
+Date: ${new Date().toLocaleDateString()}
+Time: ${new Date().toLocaleTimeString()}
+
+
+DONOR INFORMATION
+-----------------
+Name: ${donorData.name}
+Blood Type: ${donorData.bloodType}
+Age: ${donorData.age}
+Contact: ${donorData.phone}
+
+
+MATCH DETAILS
+-------------
+${matchDetails}
+
+
+Thank you for registering as a blood donor!
+You are helping save lives.
+            `;
+
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `blood-donor-match-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+
+        // Add interactive hover effects for blood type cards
+        document.querySelectorAll('.blood-type-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                if (!this.classList.contains('selected')) {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'all 0.2s ease';
+                }
+            });
+
+
+            card.addEventListener('mouseleave', function () {
+                if (!this.classList.contains('selected')) {
+                    this.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+
+        // Add responsive adjustments
+        function adjustForMobile() {
+            const isMobile = window.innerWidth < 768;
+            const formRows = document.querySelectorAll('.form-row');
+            const bloodTypeDisplays = document.querySelectorAll('.blood-type-display');
+
+
+            if (isMobile) {
+                formRows.forEach(row => {
+                    row.style.gridTemplateColumns = '1fr';
+                });
+
+
+                bloodTypeDisplays.forEach(display => {
+                    display.style.gap = '1rem';
+                    display.style.flexWrap = 'wrap';
+                    display.style.justifyContent = 'center';
+                });
+
+
+                document.querySelectorAll('.blood-type-card').forEach(card => {
+                    card.style.width = '80px';
+                    card.style.height = '80px';
+                    card.style.fontSize = '1.5rem';
+                });
+            } else {
+                formRows.forEach(row => {
+                    row.style.gridTemplateColumns = '1fr 1fr';
+                });
+
+
+                bloodTypeDisplays.forEach(display => {
+                    display.style.gap = '2rem';
+                });
+
+
+                document.querySelectorAll('.blood-type-card').forEach(card => {
+                    card.style.width = '120px';
+                    card.style.height = '120px';
+                    card.style.fontSize = '2rem';
+                });
+            }
+        }
+
+
+        // Initial adjustment
+        adjustForMobile();
+
+
+        // Adjust on resize
+        window.addEventListener('resize', adjustForMobile);
+    </script>
+
+
+    <!-- Footer -->
+    <!--<footer class="medical-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Organ<span class="match-gradient">Match</span>AI</span>
+                    </div>
+                    <p class="footer-description">
+                        Advanced AI-powered organ and blood matching system saving lives through intelligent
+                        compatibility analysis.
+                    </p>
+                </div>
+
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="abo-blood-test.html"><i class="fas fa-tint"></i> ABO Blood Test</a></li>
+                        <li><a href="#"><i class="fas fa-user-md"></i> Medical Professionals</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> Medical Emergency: 911</li>
+                        <li><i class="fas fa-phone-alt"></i> Support: 1-800-ORGAN-AI</li>
+                        <li><i class="fas fa-envelope"></i> Email: support@organmatch.ai</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Headquarters: Medical Innovation District</li>
+                    </ul>
+                </div>
+
+
+                <div class="footer-section">
+                    <h4>Emergency Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-ambulance"></i> Emergency Blood Request</a></li>
+                        <li><a href="#"><i class="fas fa-hospital"></i> Find Donation Centers</a></li>
+                        <li><a href="#"><i class="fas fa-hand-holding-heart"></i> Become a Donor</a></li>
+                        <li><a href="#"><i class="fas fa-heart"></i> Living Donor Program</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>© 2024 OrganMatch AI. All rights reserved. This is a demonstration system for educational purposes.
+                </p>
+                <div class="footer-disclaimer">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This is a simulation.
+                        For real medical emergencies, contact healthcare professionals immediately.</p>
+                </div>
+            </div>
+        </div>
+    </footer>-->
+
+
+    <!-- Emergency Alert Banner -->
+    <div class="emergency-alert" id="emergencyAlert">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div class="alert-text">
+                <strong>URGENT BLOOD NEED:</strong> Type O- blood supplies are critically low.
+                <a href="#" class="alert-link">Find donation centers near you</a>
+            </div>
+            <button class="alert-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <style>
+        /* Additional styles for the completed sections */
+        .field-error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+        .secondary-btn {
+            padding: 1rem 2rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--transition-normal);
+        }
+
+
+        .secondary-btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+
+
+        .emergency-alert {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+            z-index: 1000;
+            max-width: 400px;
+            animation: pulse-alert 2s infinite;
+        }
+
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+
+        .alert-text {
+            flex: 1;
+        }
+
+
+        .alert-link {
+            color: white;
+            text-decoration: underline;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+
+        .alert-link:hover {
+            opacity: 0.9;
+        }
+
+
+        .alert-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .alert-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+
+        @keyframes pulse-alert {
+
+
+            0%,
+            100% {
+                box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+            }
+
+
+            50% {
+                box-shadow: 0 10px 40px rgba(220, 53, 69, 0.5);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .emergency-alert {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+                bottom: 10px;
+            }
+
+
+            .match-details {
+                grid-template-columns: 1fr;
+            }
+
+
+            .blood-type-display {
+                justify-content: center;
+                gap: 0.5rem !important;
+            }
+
+
+            .blood-type-card {
+                width: 70px !important;
+                height: 70px !important;
+                font-size: 1.2rem !important;
+            }
+        }
+
+
+        /* Print styles for match details */
+        @media print {
+
+
+            .medical-nav,
+            .emergency-alert,
+            .form-actions button,
+            .footer-bottom,
+            .alert-content {
+                display: none !important;
+            }
+
+
+            .match-found {
+                border: 2px solid #000;
+                box-shadow: none;
+            }
+        }
+    </style>
+</body>
+
+
+</html>
+

@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RH Factor Donor Registration - OrganMatch </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .registration-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+        
+        .registration-form {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-elevation-medium);
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #f94144;
+            box-shadow: 0 0 0 3px rgba(249, 65, 68, 0.1);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .submit-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #f94144 0%, #c1121f 100%);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 65, 68, 0.3);
+        }
+        
+        .test-specific-info {
+            background: rgba(249, 65, 68, 0.05);
+            border: 1px solid #f94144;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .test-specific-info h4 {
+            color: #f94144;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            flex-direction: column;
+        }
+        
+        .loading-screen.active {
+            display: flex;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #f94144;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            animation: spin 1s linear infinite;
+        }
+        
+        .match-found, .no-match {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid;
+            display: none;
+        }
+        
+        .match-found {
+            border-color: var(--success);
+            background: rgba(40, 167, 69, 0.05);
+        }
+        
+        .no-match {
+            border-color: var(--warning);
+            background: rgba(255, 193, 7, 0.05);
+        }
+        
+        .match-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .match-header i {
+            font-size: 2rem;
+        }
+        
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .detail-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+        
+        .detail-card h4 {
+            color: #f94144;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .test-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #f94144 0%, #c1121f 100%);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .rh-factor-display {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 2rem 0;
+        }
+        
+        .rh-card {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            border: 6px solid;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+        
+        .rh-card.selected {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px currentColor;
+        }
+        
+        .rh-positive {
+            background: rgba(249, 65, 68, 0.1);
+            border-color: #f94144;
+            color: #f94144;
+        }
+        
+        .rh-negative {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .rh-card .subtitle {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .pregnancy-history {
+            background: rgba(249, 65, 68, 0.05);
+            border: 1px solid #f94144;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .weak-d-info {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="rh-factor-test.html" class="nav-link"><i class="fas fa-arrow-left"></i> Back to RH Factor Test</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="registration-container">
+        <div class="section-header">
+            <div class="test-type-badge">
+                <i class="fas fa-dna"></i>
+                RH Factor Donor Registration
+            </div>
+            <h2 class="section-title">RH Factor Compatibility Registration</h2>
+            <p class="section-subtitle">Register as a donor for RH factor compatibility matching</p>
+        </div>
+        
+        <div class="test-specific-info">
+            <h4><i class="fas fa-info-circle"></i> About RH Factor Importance</h4>
+            <p>Your RH factor (Rhesus factor) is crucial for blood transfusions and pregnancy management:</p>
+            <ul style="color: var(--text-secondary); margin-top: 0.5rem; padding-left: 1.5rem;">
+                <li><strong>RH+:</strong> Most common (85% of population) - Can receive RH+ or RH- blood</li>
+                <li><strong>RH-:</strong> Less common (15% of population) - Can only receive RH- blood</li>
+                <li><strong>Critical for:</strong> Blood transfusions, organ transplants, pregnancy care</li>
+                <li><strong>RH Incompatibility:</strong> Can cause hemolytic disease in newborns</li>
+                <li><strong>RH Immune Globulin:</strong> Required for RH- women during pregnancy</li>
+            </ul>
+        </div>
+        
+        <form id="rhDonorRegistration" class="registration-form">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age" class="required">Age</label>
+                        <input type="number" id="age" name="age" required min="18" max="70" placeholder="30">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender" class="required">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight" class="required">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="50" max="150" placeholder="70">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ethnicity">Ethnic Background</label>
+                    <select id="ethnicity" name="ethnicity">
+                        <option value="">Select Ethnicity</option>
+                        <option value="caucasian">Caucasian</option>
+                        <option value="african">African/African American</option>
+                        <option value="asian">Asian</option>
+                        <option value="hispanic">Hispanic/Latino</option>
+                        <option value="native">Native American</option>
+                        <option value="other">Other/Prefer not to say</option>
+                    </select>
+                    <small style="color: var(--text-tertiary); font-size: 0.85rem;">RH- frequency varies by ethnicity</small>
+                </div>
+            </div>
+            
+            <!-- RH Factor Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-dna"></i> RH Factor Information</h3>
+                
+                <div class="form-group">
+                    <label class="required">Select Your RH Factor</label>
+                    <div class="rh-factor-display">
+                        <div class="rh-card rh-positive" data-rh="positive">
+                            <div>RH+</div>
+                            <div class="subtitle">Positive</div>
+                            <div style="font-size: 0.7rem; margin-top: 0.5rem;">85% of population</div>
+                        </div>
+                        <div class="rh-card rh-negative" data-rh="negative">
+                            <div>RH-</div>
+                            <div class="subtitle">Negative</div>
+                            <div style="font-size: 0.7rem; margin-top: 0.5rem;">15% of population</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="rhFactor" name="rhFactor" required>
+                    
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="weakD" name="weakD">
+                            <label for="weakD">I have Weak D/Du variant (if known)</label>
+                        </div>
+                        <div class="weak-d-info" id="weakDInfo">
+                            <p><strong>Weak D Information:</strong> Some individuals have a weaker form of the D antigen. This is important for:</p>
+                            <ul style="color: var(--text-secondary); margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Blood donation classification</li>
+                                <li>Pregnancy management</li>
+                                <li>Transfusion compatibility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lastRhTest" class="required">Last RH Factor Test Date</label>
+                        <input type="date" id="lastRhTest" name="lastRhTest" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="testMethod">Testing Method Used</label>
+                        <select id="testMethod" name="testMethod">
+                            <option value="">Select Method</option>
+                            <option value="slide">Slide Agglutination</option>
+                            <option value="tube">Tube Method</option>
+                            <option value="gel">Gel Card</option>
+                            <option value="automated">Automated System</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bloodType">Blood Type (if known)</label>
+                    <select id="bloodType" name="bloodType">
+                        <option value="">Select Blood Type</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Medical History - RH Specific -->
+            <div class="form-section">
+                <h3><i class="fas fa-heartbeat"></i> Medical History (RH Factor Related)</h3>
+                
+                <div class="pregnancy-history" id="pregnancySection" style="display: none;">
+                    <h4 style="color: #f94144; margin-bottom: 1rem;"><i class="fas fa-baby"></i> Pregnancy History (For Female Donors)</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pregnancies">Number of Pregnancies</label>
+                            <select id="pregnancies" name="pregnancies">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rhogam">Received RhoGAM/RHIG?</label>
+                            <select id="rhogam" name="rhogam">
+                                <option value="">Select</option>
+                                <option value="yes_always">Yes, after every pregnancy</option>
+                                <option value="yes_some">Yes, after some pregnancies</option>
+                                <option value="no">No</option>
+                                <option value="unsure">Unsure</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Any history of:</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="history_miscarriage" name="pregnancyHistory[]" value="miscarriage">
+                                <label for="history_miscarriage">Miscarriage</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="history_abortion" name="pregnancyHistory[]" value="abortion">
+                                <label for="history_abortion">Therapeutic abortion</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="history_ectopic" name="pregnancyHistory[]" value="ectopic">
+                                <label for="history_ectopic">Ectopic pregnancy</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="history_hdn" name="pregnancyHistory[]" value="hdn">
+                                <label for="history_hdn">Hemolytic disease of newborn</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Have you had any of the following?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_transfusion" name="medicalHistory[]" value="transfusion">
+                            <label for="history_transfusion">Blood transfusion (ever)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_organ_transplant" name="medicalHistory[]" value="organ_transplant">
+                            <label for="history_organ_transplant">Organ transplant</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_rh_antibodies" name="medicalHistory[]" value="rh_antibodies">
+                            <label for="history_rh_antibodies">Known RH antibodies</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_autoimmune" name="medicalHistory[]" value="autoimmune">
+                            <label for="history_autoimmune">Autoimmune disorders</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_cancer" name="medicalHistory[]" value="cancer">
+                            <label for="history_cancer">Cancer treatment</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="history_none" name="medicalHistory[]" value="none">
+                            <label for="history_none">None of the above</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="currentMedications">Current Medications</label>
+                        <textarea id="currentMedications" name="currentMedications" rows="3" placeholder="List any medications you're currently taking"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="allergies">Known Allergies</label>
+                        <input type="text" id="allergies" name="allergies" placeholder="List any known allergies">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Emergency Contact -->
+            <div class="form-section">
+                <h3><i class="fas fa-phone"></i> Contact Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address" class="required">Address</label>
+                        <input type="text" id="address" name="address" required placeholder="123 Main St, City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Name and phone number">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferredContact">Preferred Contact Method</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact_phone" name="preferredContact[]" value="phone" checked>
+                            <label for="contact_phone">Phone Call</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact_sms" name="preferredContact[]" value="sms" checked>
+                            <label for="contact_sms">Text Message (SMS)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact_email" name="preferredContact[]" value="email" checked>
+                            <label for="contact_email">Email</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="contact_app" name="preferredContact[]" value="app">
+                            <label for="contact_app">Mobile App Notification</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donation Preferences -->
+            <div class="form-section">
+                <h3><i class="fas fa-hand-holding-heart"></i> Donation Preferences</h3>
+                
+                <div class="form-group">
+                    <label for="donationType">Type of Donation Interested In</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="donate_blood" name="donationType[]" value="blood" checked>
+                            <label for="donate_blood">Whole Blood Donation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="donate_plasma" name="donationType[]" value="plasma">
+                            <label for="donate_plasma">Plasma Donation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="donate_platelets" name="donationType[]" value="platelets">
+                            <label for="donate_platelets">Platelet Donation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="donate_organ" name="donationType[]" value="organ">
+                            <label for="donate_organ">Organ/Tissue Donation (Future)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="donate_research" name="donationType[]" value="research">
+                            <label for="donate_research">Research Participation</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="preferredLocation">Preferred Donation Location</label>
+                        <select id="preferredLocation" name="preferredLocation">
+                            <option value="">Select Preferred Location</option>
+                            <option value="hospital">Hospital Blood Bank</option>
+                            <option value="clinic">Blood Donation Clinic</option>
+                            <option value="mobile">Mobile Blood Drive</option>
+                            <option value="research_center">Research Center</option>
+                            <option value="any">Any Available Location</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="maxDistance">Maximum Travel Distance (km)</label>
+                        <select id="maxDistance" name="maxDistance">
+                            <option value="10">Within 10 km</option>
+                            <option value="25" selected>Within 25 km</option>
+                            <option value="50">Within 50 km</option>
+                            <option value="100">Within 100 km</option>
+                            <option value="any">Any distance</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">When are you available for donation?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_weekdays" name="availability[]" value="weekdays" checked>
+                            <label for="avail_weekdays">Weekdays (9AM-5PM)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_evenings" name="availability[]" value="evenings">
+                            <label for="avail_evenings">Evenings (5PM-9PM)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_weekends" name="availability[]" value="weekends" checked>
+                            <label for="avail_weekends">Weekends</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_emergency" name="availability[]" value="emergency" checked>
+                            <label for="avail_emergency">Emergency Situations</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="avail_scheduled" name="availability[]" value="scheduled">
+                            <label for="avail_scheduled">Scheduled Appointments Only</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Consent Section -->
+            <div class="form-section">
+                <h3><i class="fas fa-file-signature"></i> Consent & Agreement</h3>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentMedical" name="consentMedical" required>
+                        <label for="consentMedical" class="required">
+                            I consent to RH factor testing and donation procedures
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentContact" name="consentContact" required>
+                        <label for="consentContact" class="required">
+                            I agree to be contacted when my RH factor is needed
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentData" name="consentData" required>
+                        <label for="consentData" class="required">
+                            I agree to my data being used for RH factor matching purposes
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentResearch" name="consentResearch">
+                        <label for="consentResearch">
+                            I consent to my anonymized data being used for RH factor research
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentStorage" name="consentStorage">
+                        <label for="consentStorage">
+                            I consent to long-term storage of my RH factor data
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-search"></i>
+                    Register as RH Factor Donor
+                </button>
+            </div>
+        </form>
+        
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Analyzing RH Factor Compatibility...</h3>
+                <p>Please wait while we match your RH factor with patients in need</p>
+            </div>
+        </div>
+        
+        <!-- Match Found Section -->
+        <div class="match-found" id="matchFound">
+            <div class="match-header">
+                <i class="fas fa-heart-circle-check" style="color: var(--success);"></i>
+                <div>
+                    <h2>🎉 RH Factor Match Found!</h2>
+                    <p>Your RH factor matches urgent patient needs</p>
+                </div>
+            </div>
+            
+            <div id="matchDetails">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button class="submit-btn" id="scheduleDonation">
+                    <i class="fas fa-calendar-check"></i>
+                    Schedule Compatibility Testing
+                </button>
+                <button class="secondary-btn" id="saveDetails">
+                    <i class="fas fa-download"></i>
+                    Save Match Details
+                </button>
+            </div>
+        </div>
+        
+        <!-- No Match Section -->
+        <div class="no-match" id="noMatch">
+            <div class="match-header">
+                <i class="fas fa-clock" style="color: var(--warning);"></i>
+                <div>
+                    <h2>⏳ Added to RH Factor Donor Registry</h2>
+                    <p>Your RH factor information has been registered</p>
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <h4>Next Steps</h4>
+                <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 1.5rem;">
+                    <li>You are now registered in our RH factor compatibility database</li>
+                    <li>We will contact you when your specific RH factor is needed</li>
+                    <li>Consider regular compatibility testing if your status changes</li>
+                    <li>Keep your contact information updated</li>
+                    <li>Notify us of any changes in your medical history</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- RH Factor Database -->
+    <script>
+        // Sample patient database needing RH factor specific matching
+        const rhPatients = [
+            {
+                id: "RH001",
+                name: "Emma Wilson",
+                age: 29,
+                rhFactor: "negative",
+                bloodType: "O-",
+                neededFor: "High-risk pregnancy - RH negative mother",
+                urgency: "Critical",
+                hospital: "Women & Children's Hospital",
+                requiredUnits: 2,
+                matchPriority: "Very High",
+                contact: "Dr. Rodriguez - (555) 111-2222",
+                deadline: "24 hours",
+                specialNote: "Requires RH negative blood for intrauterine transfusion"
+            },
+            {
+                id: "RH002",
+                name: "James Thompson",
+                age: 45,
+                rhFactor: "negative",
+                bloodType: "A-",
+                neededFor: "Sickle cell anemia with RH antibodies",
+                urgency: "High",
+                hospital: "Hematology Center",
+                requiredUnits: 4,
+                matchPriority: "High",
+                contact: "Dr. Chen - (555) 333-4444",
+                deadline: "48 hours",
+                specialNote: "Has developed anti-D antibodies"
+            },
+            {
+                id: "RH003",
+                name: "Maria Garcia",
+                age: 32,
+                rhFactor: "negative",
+                bloodType: "B-",
+                neededFor: "Multiple myeloma treatment",
+                urgency: "Medium",
+                hospital: "Cancer Treatment Center",
+                requiredUnits: 6,
+                matchPriority: "Medium",
+                contact: "Dr. Wilson - (555) 555-6666",
+                deadline: "1 week",
+                specialNote: "Requires RH negative stem cell donor"
+            },
+            {
+                id: "RH004",
+                name: "David Kim",
+                age: 38,
+                rhFactor: "positive",
+                bloodType: "AB+",
+                neededFor: "Liver transplant - RH positive recipient",
+                urgency: "Emergency",
+                hospital: "Transplant Institute",
+                requiredUnits: 8,
+                matchPriority: "High",
+                contact: "Dr. Patel - (555) 777-8888",
+                deadline: "12 hours",
+                specialNote: "Requires large volume RH positive blood"
+            },
+            {
+                id: "RH005",
+                name: "Sarah Miller",
+                age: 25,
+                rhFactor: "negative",
+                bloodType: "O-",
+                neededFor: "Trauma with massive hemorrhage",
+                urgency: "Critical",
+                hospital: "Trauma Center",
+                requiredUnits: 10,
+                matchPriority: "Very High",
+                contact: "Dr. Jackson - (555) 999-0000",
+                deadline: "Immediate",
+                specialNote: "Universal donor (O-) preferred"
+            }
+        ];
+
+        // RH factor compatibility matrix
+        const rhCompatibility = {
+            'positive': ['positive', 'negative'], // RH+ can receive from RH+ or RH-
+            'negative': ['negative'] // RH- can only receive from RH-
+        };
+
+        // RH factor selection
+        document.querySelectorAll('.rh-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selected class from all cards
+                document.querySelectorAll('.rh-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked card
+                this.classList.add('selected');
+                
+                // Update hidden input
+                document.getElementById('rhFactor').value = this.dataset.rh;
+                
+                // Show RH factor info
+                showRhFactorInfo(this.dataset.rh);
+                
+                // Show/hide pregnancy section based on gender
+                const gender = document.getElementById('gender').value;
+                if (gender === 'female') {
+                    document.getElementById('pregnancySection').style.display = 'block';
+                }
+            });
+        });
+
+        // Weak D checkbox
+        document.getElementById('weakD').addEventListener('change', function() {
+            document.getElementById('weakDInfo').style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Gender change listener
+        document.getElementById('gender').addEventListener('change', function() {
+            if (this.value === 'female') {
+                document.getElementById('pregnancySection').style.display = 'block';
+            } else {
+                document.getElementById('pregnancySection').style.display = 'none';
+            }
+        });
+
+        function showRhFactorInfo(rhFactor) {
+            const compatibleTypes = rhCompatibility[rhFactor];
+            const infoCard = document.createElement('div');
+            infoCard.className = 'detail-card';
+            
+            let compatibilityText = '';
+            if (rhFactor === 'positive') {
+                compatibilityText = 'You can receive blood from RH+ or RH- donors. You can donate to RH+ recipients only.';
+            } else {
+                compatibilityText = 'You can only receive blood from RH- donors. You can donate to both RH+ and RH- recipients.';
+            }
+            
+            infoCard.innerHTML = `
+                <h4>RH ${rhFactor.toUpperCase()} Information</h4>
+                <p><strong>Compatibility:</strong> ${compatibilityText}</p>
+                <p><strong>Population Frequency:</strong> ${rhFactor === 'positive' ? '85%' : '15%'}</p>
+                <p><strong>Clinical Importance:</strong> ${rhFactor === 'negative' ? 'Critical for pregnancy management and emergency transfusions' : 'Standard for most transfusions'}</p>
+            `;
+            
+            // Remove existing info if any
+            const existingInfo = document.querySelector('.rh-info');
+            if (existingInfo) existingInfo.remove();
+            
+            infoCard.classList.add('rh-info');
+            document.querySelector('[for="rhFactor"]').after(infoCard);
+        }
+
+        // Form submission handler
+        document.getElementById('rhDonorRegistration').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                testType: 'RH Factor Test',
+                name: document.getElementById('fullName').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                rhFactor: document.getElementById('rhFactor').value,
+                weakD: document.getElementById('weakD').checked,
+                bloodType: document.getElementById('bloodType').value,
+                weight: parseFloat(document.getElementById('weight').value),
+                ethnicity: document.getElementById('ethnicity').value,
+                lastRhTest: document.getElementById('lastRhTest').value,
+                testMethod: document.getElementById('testMethod').value,
+                medicalHistory: Array.from(document.querySelectorAll('input[name="medicalHistory[]"]:checked')).map(cb => cb.value),
+                pregnancyHistory: Array.from(document.querySelectorAll('input[name="pregnancyHistory[]"]:checked')).map(cb => cb.value),
+                pregnancies: document.getElementById('pregnancies').value,
+                rhogam: document.getElementById('rhogam').value,
+                medications: document.getElementById('currentMedications').value,
+                allergies: document.getElementById('allergies').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                emergencyContact: document.getElementById('emergencyContact').value,
+                preferredContact: Array.from(document.querySelectorAll('input[name="preferredContact[]"]:checked')).map(cb => cb.value),
+                donationType: Array.from(document.querySelectorAll('input[name="donationType[]"]:checked')).map(cb => cb.value),
+                preferredLocation: document.getElementById('preferredLocation').value,
+                availability: Array.from(document.querySelectorAll('input[name="availability[]"]:checked')).map(cb => cb.value),
+                maxDistance: document.getElementById('maxDistance').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Validate RH factor selection
+            if (!formData.rhFactor) {
+                alert('Please select your RH factor.');
+                return;
+            }
+            
+            // Validate age
+            if (formData.age < 18 || formData.age > 70) {
+                alert('Age must be between 18 and 70 for RH factor donation registration.');
+                return;
+            }
+            
+            // Validate weight
+            if (formData.weight < 50) {
+                alert('Minimum weight for donation registration is 50 kg.');
+                return;
+            }
+            
+            // Show loading screen
+            document.getElementById('loadingScreen').classList.add('active');
+            
+            // Hide previous results
+            document.getElementById('matchFound').style.display = 'none';
+            document.getElementById('noMatch').style.display = 'none';
+            
+            // Simulate searching for RH factor matches
+            setTimeout(() => {
+                const matches = findRhMatches(formData.rhFactor, formData.bloodType);
+                
+                // Hide loading screen
+                document.getElementById('loadingScreen').classList.remove('active');
+                
+                if (matches.length > 0) {
+                    displayRhMatches(matches, formData);
+                } else {
+                    displayNoRhMatch(formData);
+                }
+                
+                // Store donor data
+                saveRhDonorData(formData);
+                
+            }, 2000);
+        });
+        
+        function findRhMatches(donorRh, donorBloodType) {
+            const matches = [];
+            
+            rhPatients.forEach(patient => {
+                // Check RH compatibility
+                if (rhCompatibility[patient.rhFactor].includes(donorRh)) {
+                    // If blood type is known, check ABO compatibility too
+                    let bloodTypeCompatible = true;
+                    if (donorBloodType && donorBloodType !== 'unknown') {
+                        const bloodCompatibility = {
+                            'O-': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+                            'O+': ['O+', 'A+', 'B+', 'AB+'],
+                            'A-': ['A-', 'A+', 'AB-', 'AB+'],
+                            'A+': ['A+', 'AB+'],
+                            'B-': ['B-', 'B+', 'AB-', 'AB+'],
+                            'B+': ['B+', 'AB+'],
+                            'AB-': ['AB-', 'AB+'],
+                            'AB+': ['AB+']
+                        };
+                        
+                        if (bloodCompatibility[donorBloodType] && 
+                            !bloodCompatibility[donorBloodType].includes(patient.bloodType)) {
+                            bloodTypeCompatible = false;
+                        }
+                    }
+                    
+                    if (bloodTypeCompatible) {
+                        const matchScore = calculateRhMatchScore(donorRh, patient, donorBloodType);
+                        matches.push({
+                            patient,
+                            matchScore,
+                            compatibility: getCompatibilityLevel(matchScore)
+                        });
+                    }
+                }
+            });
+            
+            // Sort by urgency and match score
+            matches.sort((a, b) => {
+                const urgencyOrder = { 'Critical': 3, 'Emergency': 4, 'High': 2, 'Medium': 1 };
+                if (urgencyOrder[b.patient.urgency] !== urgencyOrder[a.patient.urgency]) {
+                    return urgencyOrder[b.patient.urgency] - urgencyOrder[a.patient.urgency];
+                }
+                return b.matchScore - a.matchScore;
+            });
+            
+            return matches.slice(0, 3); // Return top 3 matches
+        }
+        
+        function calculateRhMatchScore(donorRh, patient, donorBloodType) {
+            let score = 0;
+            
+            // Base score for RH compatibility
+            score += 60;
+            
+            // Urgency bonus
+            const urgencyBonus = {
+                'Critical': 30,
+                'Emergency': 40,
+                'High': 20,
+                'Medium': 10
+            };
+            score += urgencyBonus[patient.urgency] || 0;
+            
+            // RH negative donors are more valuable (rare)
+            if (donorRh === 'negative') score += 25;
+            
+            // Blood type match bonus (if known)
+            if (donorBloodType && donorBloodType !== 'unknown') {
+                if (donorBloodType === patient.bloodType) {
+                    score += 20; // Exact match
+                } else if (donorBloodType === 'O-' && patient.bloodType.includes('-')) {
+                    score += 15; // Universal donor match
+                }
+            }
+            
+            // Pregnancy-related cases get higher priority
+            if (patient.neededFor.toLowerCase().includes('pregnancy')) {
+                score += 15;
+            }
+            
+            return Math.min(100, score);
+        }
+        
+        function getCompatibilityLevel(score) {
+            if (score >= 90) return 'Excellent';
+            if (score >= 80) return 'Very Good';
+            if (score >= 70) return 'Good';
+            if (score >= 60) return 'Acceptable';
+            return 'Marginal';
+        }
+        
+        function displayRhMatches(matches, donorData) {
+            const matchContainer = document.getElementById('matchDetails');
+            let html = '';
+            
+            matches.forEach((match, index) => {
+                const patient = match.patient;
+                html += `
+                    <div class="match-details">
+                        <div class="detail-card">
+                            <h4>Patient Information</h4>
+                            <p><strong>Name:</strong> ${patient.name}</p>
+                            <p><strong>Age:</strong> ${patient.age} years</p>
+                            <p><strong>RH Factor Needed:</strong> <span style="color: #f94144; font-weight: 800;">${patient.rhFactor.toUpperCase()}</span></p>
+                            <p><strong>Blood Type:</strong> ${patient.bloodType}</p>
+                            <p><strong>Required Units:</strong> ${patient.requiredUnits}</p>
+                            <p><strong>For:</strong> ${patient.neededFor}</p>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4>Medical Details</h4>
+                            <p><strong>Urgency:</strong> <span class="urgency-${patient.urgency.toLowerCase()}">${patient.urgency}</span></p>
+                            <p><strong>Hospital:</strong> ${patient.hospital}</p>
+                            <p><strong>Deadline:</strong> ${patient.deadline}</p>
+                            <p><strong>Contact:</strong> ${patient.contact}</p>
+                            <p><strong>Special Note:</strong> ${patient.specialNote}</p>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4>Match Information</h4>
+                            <p><strong>Match Score:</strong> ${match.matchScore}/100</p>
+                            <p><strong>Compatibility:</strong> ${match.compatibility}</p>
+                            <p><strong>Priority:</strong> ${patient.matchPriority}</p>
+                            <p><strong>Your RH Factor:</strong> <span style="color: #f94144; font-weight: 800;">${donorData.rhFactor.toUpperCase()}</span></p>
+                            <p><strong>Status:</strong> <span style="color: var(--success);">✅ RH Compatible</span></p>
+                        </div>
+                    </div>
+                    
+                    ${index < matches.length - 1 ? '<hr style="margin: 2rem 0; border-color: var(--border-color);">' : ''}
+                `;
+            });
+            
+            matchContainer.innerHTML = html;
+            document.getElementById('matchFound').style.display = 'block';
+            
+            // Add urgency styling
+            addUrgencyStyles();
+            
+            // Scroll to results
+            document.getElementById('matchFound').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function displayNoRhMatch(donorData) {
+            // Store donor in registry
+            const donorRegistry = JSON.parse(localStorage.getItem('rhDonorRegistry') || '[]');
+            donorRegistry.push({
+                ...donorData,
+                registrationDate: new Date().toISOString(),
+                status: 'active',
+                donationsCount: 0
+            });
+            localStorage.setItem('rhDonorRegistry', JSON.stringify(donorRegistry));
+            
+            // Show no match message with specific info
+            const noMatchDiv = document.getElementById('noMatch');
+            
+            // Add RH factor specific message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'detail-card';
+            
+            let rarityMessage = '';
+            if (donorData.rhFactor === 'negative') {
+                rarityMessage = '<p><strong>Rarity:</strong> You are part of the 15% RH- population</p>';
+            } else {
+                rarityMessage = '<p><strong>Rarity:</strong> You are part of the 85% RH+ population</p>';
+            }
+            
+            messageDiv.innerHTML = `
+                <h4>Your RH Factor: ${donorData.rhFactor.toUpperCase()}</h4>
+                ${rarityMessage}
+                <p><strong>Demand Level:</strong> ${getRhDemandLevel(donorData.rhFactor)}</p>
+                <p><strong>Estimated Wait Time:</strong> ${getRhWaitTime(donorData.rhFactor)}</p>
+                <p><strong>Donor ID:</strong> RH-${Date.now().toString().slice(-8)}</p>
+            `;
+            
+            noMatchDiv.querySelector('.detail-card').after(messageDiv);
+            noMatchDiv.style.display = 'block';
+            
+            // Scroll to results
+            noMatchDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function getRhDemandLevel(rhFactor) {
+            return rhFactor === 'negative' ? 'Very High' : 'Medium';
+        }
+        
+        function getRhWaitTime(rhFactor) {
+            return rhFactor === 'negative' ? '1-14 days' : '2-8 weeks';
+        }
+        
+        function saveRhDonorData(donorData) {
+            // In a real application, this would send data to a server
+            console.log('RH factor donor data saved:', donorData);
+            
+            // Store locally for demo purposes
+            localStorage.setItem('lastRhDonor', JSON.stringify(donorData));
+            localStorage.setItem('lastRhRegistrationDate', new Date().toISOString());
+            
+            // Update donor count
+            const donorCount = parseInt(localStorage.getItem('rhDonorCount') || '0') + 1;
+            localStorage.setItem('rhDonorCount', donorCount.toString());
+        }
+        
+        function addUrgencyStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .urgency-critical { color: #dc3545 !important; font-weight: 700; }
+                .urgency-emergency { color: #fd7e14 !important; font-weight: 700; }
+                .urgency-high { color: #ffc107 !important; font-weight: 700; }
+                .urgency-medium { color: #20c997 !important; font-weight: 600; }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Set minimum date for last test
+        window.addEventListener('DOMContentLoaded', function() {
+            const lastTestInput = document.getElementById('lastRhTest');
+            const today = new Date();
+            const maxDate = new Date();
+            maxDate.setDate(today.getDate() - 7); // Must be at least 7 days ago
+            
+            lastTestInput.max = today.toISOString().split('T')[0];
+            lastTestInput.min = '2000-01-01';
+            
+            // Set default to 1 year ago if never tested
+            const defaultDate = new Date();
+            defaultDate.setFullYear(defaultDate.getFullYear() - 1);
+            lastTestInput.value = defaultDate.toISOString().split('T')[0];
+            
+            // Auto-select first RH factor
+            document.querySelector('.rh-card').click();
+            
+            // Add form validation
+            setupFormValidation();
+        });
+        
+        function setupFormValidation() {
+            const form = document.getElementById('rhDonorRegistration');
+            
+            form.addEventListener('input', function(e) {
+                if (e.target.hasAttribute('required')) {
+                    validateField(e.target);
+                }
+            });
+            
+            form.addEventListener('change', function(e) {
+                if (e.target.id === 'age') {
+                    const age = parseInt(e.target.value);
+                    if (age < 18 || age > 70) {
+                        showFieldError(e.target, 'Age must be between 18 and 70 for RH factor donation');
+                    } else {
+                        clearFieldError(e.target);
+                    }
+                }
+                
+                if (e.target.id === 'weight') {
+                    const weight = parseFloat(e.target.value);
+                    if (weight < 50) {
+                        showFieldError(e.target, 'Minimum weight for donation is 50 kg');
+                    } else {
+                        clearFieldError(e.target);
+                    }
+                }
+            });
+        }
+        
+        function validateField(field) {
+            if (!field.value.trim()) {
+                showFieldError(field, 'This field is required');
+                return false;
+            }
+            clearFieldError(field);
+            return true;
+        }
+        
+        function showFieldError(field, message) {
+            clearFieldError(field);
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'field-error';
+            errorDiv.style.cssText = `
+                color: var(--danger);
+                font-size: 0.85rem;
+                margin-top: 0.25rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            `;
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            
+            field.parentNode.appendChild(errorDiv);
+            field.style.borderColor = 'var(--danger)';
+        }
+        
+        function clearFieldError(field) {
+            const errorDiv = field.parentNode.querySelector('.field-error');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+            field.style.borderColor = '';
+        }
+        
+        // Add button event listeners
+        document.getElementById('scheduleDonation')?.addEventListener('click', function() {
+            alert('Thank you! You will be redirected to schedule RH factor compatibility testing. In a real application, this would integrate with a testing scheduling system.');
+        });
+        
+        document.getElementById('saveDetails')?.addEventListener('click', function() {
+            const matchDetails = document.getElementById('matchDetails').innerText;
+            const donorData = JSON.parse(localStorage.getItem('lastRhDonor') || '{}');
+            
+            const content = `
+RH FACTOR DONOR MATCH DETAILS
+=============================
+Date: ${new Date().toLocaleDateString()}
+Time: ${new Date().toLocaleTimeString()}
+
+DONOR INFORMATION
+-----------------
+Name: ${donorData.name}
+RH Factor: ${donorData.rhFactor.toUpperCase()}
+Blood Type: ${donorData.bloodType || 'Not specified'}
+Age: ${donorData.age}
+Weak D Variant: ${donorData.weakD ? 'Yes' : 'No'}
+
+MATCH DETAILS
+-------------
+${matchDetails}
+
+Thank you for registering as an RH factor donor!
+Your compatibility information helps save lives.
+            `;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rh-factor-match-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+        
+        // Add interactive hover effects for RH cards
+        document.querySelectorAll('.rh-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('selected')) {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'all 0.2s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('selected')) {
+                    this.style.transform = 'scale(1)';
+                }
+            });
+        });
+        
+        // Add responsive adjustments
+        function adjustForMobile() {
+            const isMobile = window.innerWidth < 768;
+            const formRows = document.querySelectorAll('.form-row');
+            const rhDisplay = document.querySelector('.rh-factor-display');
+            
+            if (isMobile) {
+                formRows.forEach(row => {
+                    row.style.gridTemplateColumns = '1fr';
+                });
+                
+                if (rhDisplay) {
+                    rhDisplay.style.flexDirection = 'column';
+                    rhDisplay.style.gap = '2rem';
+                    rhDisplay.style.alignItems = 'center';
+                }
+                
+                document.querySelectorAll('.rh-card').forEach(card => {
+                    card.style.width = '120px';
+                    card.style.height = '120px';
+                    card.style.fontSize = '1.5rem';
+                });
+            } else {
+                formRows.forEach(row => {
+                    row.style.gridTemplateColumns = '1fr 1fr';
+                });
+                
+                if (rhDisplay) {
+                    rhDisplay.style.flexDirection = 'row';
+                    rhDisplay.style.gap = '4rem';
+                }
+                
+                document.querySelectorAll('.rh-card').forEach(card => {
+                    card.style.width = '150px';
+                    card.style.height = '150px';
+                    card.style.fontSize = '1.8rem';
+                });
+            }
+        }
+        
+        // Initial adjustment
+        adjustForMobile();
+        
+        // Adjust on resize
+        window.addEventListener('resize', adjustForMobile);
+    </script>
+
+    <!-- Footer -->
+    <footer class="medical-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Organ<span class="match-gradient">Match</span>AI</span>
+                    </div>
+                    <p class="footer-description">
+                        Advanced AI-powered organ and blood matching system saving lives through intelligent compatibility analysis.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="rh-factor-test.html"><i class="fas fa-dna"></i> RH Factor Test</a></li>
+                        <li><a href="abo-blood-test.html"><i class="fas fa-tint"></i> ABO Blood Test</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> Medical Emergency: 911</li>
+                        <li><i class="fas fa-phone-alt"></i> Support: 1-800-RH-FACTOR</li>
+                        <li><i class="fas fa-envelope"></i> Email: rh.support@organmatch.ai</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Headquarters: Medical Innovation District</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>RH Factor Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-baby"></i> Pregnancy & RH Factor</a></li>
+                        <li><a href="#"><i class="fas fa-syringe"></i> RhoGAM Information</a></li>
+                        <li><a href="#"><i class="fas fa-hand-holding-heart"></i> RH Negative Donor Program</a></li>
+                        <li><a href="#"><i class="fas fa-book-medical"></i> Educational Materials</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 OrganMatch AI. All rights reserved. This is a demonstration system for educational purposes.</p>
+                <div class="footer-disclaimer">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This is a simulation. For real medical emergencies, contact healthcare professionals immediately.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Alert Banner -->
+    <div class="emergency-alert" id="emergencyAlert">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div class="alert-text">
+                <strong>URGENT RH NEGATIVE NEED:</strong> RH negative blood supplies are critically low. 
+                <a href="#" class="alert-link">Find RH negative donation centers</a>
+            </div>
+            <button class="alert-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <style>
+        /* Additional styles */
+        .secondary-btn {
+            padding: 1rem 2rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .secondary-btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .emergency-alert {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f94144 0%, #c1121f 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 30px rgba(249, 65, 68, 0.3);
+            z-index: 1000;
+            max-width: 400px;
+            animation: pulse-alert 2s infinite;
+        }
+        
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .alert-text {
+            flex: 1;
+        }
+        
+        .alert-link {
+            color: white;
+            text-decoration: underline;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .alert-link:hover {
+            opacity: 0.9;
+        }
+        
+        .alert-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .alert-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes pulse-alert {
+            0%, 100% { box-shadow: 0 10px 30px rgba(249, 65, 68, 0.3); }
+            50% { box-shadow: 0 10px 40px rgba(249, 65, 68, 0.5); }
+        }
+        
+        @media (max-width: 768px) {
+            .emergency-alert {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+                bottom: 10px;
+            }
+            
+            .match-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

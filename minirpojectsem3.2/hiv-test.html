@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIV - 1 / HIV - 2 Test - OrganMatch </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-detail-container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+
+
+        .test-header {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+
+        .test-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+
+        .info-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+
+        .compatibility-matrix {
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .matrix-table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+        }
+
+
+        .compatible {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+
+        .incompatible {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+
+        .partial {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+
+        .register-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 150, 0.3);
+        }
+
+
+        .secondary-btn {
+            padding: 1rem 2rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .secondary-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+
+        .test-procedure {
+            background: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+
+        .test-procedure h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+
+        .test-procedure ol {
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+
+        .test-procedure li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+
+
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="donor-registration.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donor
+                        Registration</a>
+                    <a href="index.html#compatibility" class="nav-link"><i class="fas fa-dna"></i> All Tests</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="test-detail-container">
+        <div class="test-header">
+            <h1><i class="fas fa-tint"></i> HIV - 1 / HIV - 2 Test</h1>
+            <p>Critical test for organ transplant compatibility</p>
+        </div>
+
+
+        <div class="test-content">
+            <h2>About This Test</h2>
+            <p>The ABO blood group system is the most important blood group system in human blood transfusion and organ
+                transplantation. It determines blood type compatibility between donor and recipient.</p>
+
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-clock"></i> Test Duration</h3>
+                    <p>15-30 minutes</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-flask"></i> Methodology</h3>
+                    <p>Serology (Antigen-antibody reaction)</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-shield-alt"></i> Accuracy</h3>
+                    <p>99.9%</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Critical Level</h3>
+                    <p>Mandatory for all transplants</p>
+                </div>
+            </div>
+
+
+            <div class="test-procedure">
+                <h3>Test Procedure - Fourth Generation HIV Combo Test</h3>
+                <ol>
+                    <li>Collect 5ml venous blood in serum separator tube</li>
+                    <li>Allow blood to clot at room temperature for 30 minutes</li>
+                    <li>Centrifuge at 3000 rpm for 15 minutes to separate serum</li>
+                    <li>Test serum using automated chemiluminescent immunoassay</li>
+                    <li>Assay detects both HIV-1/HIV-2 antibodies and p24 antigen</li>
+                    <li>Incubate with HIV antigen-coated microparticles (18 minutes)</li>
+                    <li>Add acridinium-labeled conjugate (10 minutes incubation)</li>
+                    <li>Add trigger solutions and measure chemiluminescent signal</li>
+                    <li>Calculate signal-to-cutoff ratio (S/CO)</li>
+                    <li>If reactive: Confirm with Western Blot or PCR</li>
+                    <li>Western Blot: Separate proteins by gel electrophoresis</li>
+                    <li>PCR: Amplify HIV RNA using reverse transcription PCR</li>
+                </ol>
+                <div class="procedure-note">
+                    <h4><i class="fas fa-exclamation-circle"></i> Critical Notes:</h4>
+                    <ul>
+                        <li>Test must be FDA-approved for organ donor screening</li>
+                        <li>Window period: 14-21 days post-infection</li>
+                        <li>Repeat testing if recent high-risk exposure (within 3 months)</li>
+                        <li>Confirm all reactive results with supplemental testing</li>
+                        <li>Test both living and deceased donors</li>
+                        <li>Include HIV-1 and HIV-2 differentiation</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <h2>Blood Type Compatibility Matrix</h2>
+            <div class="compatibility-matrix">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Donor Blood Type</th>
+                            <th>Can Donate To</th>
+                            <th>Can Receive From</th>
+                            <th>Universal Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>O-</strong></td>
+                            <td class="compatible">Everyone (Universal Donor)</td>
+                            <td class="incompatible">O- only</td>
+                            <td>Universal Donor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>O+</strong></td>
+                            <td class="compatible">O+, A+, B+, AB+</td>
+                            <td class="partial">O+, O-</td>
+                            <td>Most Common</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A-</strong></td>
+                            <td class="compatible">A-, A+, AB-, AB+</td>
+                            <td class="partial">A-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A+</strong></td>
+                            <td class="compatible">A+, AB+</td>
+                            <td class="partial">A+, A-, O+, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B-</strong></td>
+                            <td class="compatible">B-, B+, AB-, AB+</td>
+                            <td class="partial">B-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B+</strong></td>
+                            <td class="compatible">B+, AB+</td>
+                            <td class="partial">B+, B-, O+, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AB-</strong></td>
+                            <td class="compatible">AB-, AB+</td>
+                            <td class="partial">AB-, A-, B-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AB+</strong></td>
+                            <td class="incompatible">AB+ only</td>
+                            <td class="compatible">Everyone (Universal Recipient)</td>
+                            <td>Universal Recipient</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Why This Test Matters</h2>
+            <p>Blood type incompatibility is the most common cause of hyperacute rejection in organ transplantation.
+                This test must be completed before any transplant procedure can proceed.</p>
+
+
+            <div class="action-buttons">
+                <button class="register-btn" onclick="window.location.href='donor-registration.html'">
+                    <i class="fas fa-user-plus"></i>
+                    Register as Donor
+                </button>
+                <a href="index.html#compatibility" class="secondary-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Tests
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+</html>

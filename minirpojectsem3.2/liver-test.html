@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Function Panel Test - OrganMatch </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-detail-container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+
+
+        .test-header {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+
+        .test-content {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+
+        .info-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+
+        .compatibility-matrix {
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .matrix-table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+        }
+
+
+        .compatible {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+
+        .incompatible {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+
+        .partial {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+
+        .register-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 150, 0.3);
+        }
+
+
+        .secondary-btn {
+            padding: 1rem 2rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .secondary-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+
+        .test-procedure {
+            background: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+
+        .test-procedure h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+
+        .test-procedure ol {
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+
+        .test-procedure li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+
+
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="donor-registration.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donor
+                        Registration</a>
+                    <a href="index.html#compatibility" class="nav-link"><i class="fas fa-dna"></i> All Tests</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="test-detail-container">
+        <div class="test-header">
+            <h1><i class="fas fa-tint"></i> Liver Function Panel Test</h1>
+            <p>Critical test for organ transplant compatibility</p>
+        </div>
+
+
+        <div class="test-content">
+            <h2>About This Test</h2>
+            <p>The ABO blood group system is the most important blood group system in human blood transfusion and organ
+                transplantation. It determines blood type compatibility between donor and recipient.</p>
+
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-clock"></i> Test Duration</h3>
+                    <p>15-30 minutes</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-flask"></i> Methodology</h3>
+                    <p>Serology (Antigen-antibody reaction)</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-shield-alt"></i> Accuracy</h3>
+                    <p>99.9%</p>
+                </div>
+
+
+                <div class="info-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Critical Level</h3>
+                    <p>Mandatory for all transplants</p>
+                </div>
+            </div>
+
+
+            <div class="test-procedure">
+                <h3>Test Procedure - Comprehensive Liver Evaluation</h3>
+                <ol>
+                    <h4>Liver Chemistry Panel (Automated Analyzer):</h4>
+                    <li>Collect serum sample after 8-hour fast</li>
+                    <li>Analyze using automated chemistry analyzer:</li>
+                    <li>AST (Aspartate Aminotransferase) - 10-40 U/L</li>
+                    <li>ALT (Alanine Aminotransferase) - 7-56 U/L</li>
+                    <li>ALP (Alkaline Phosphatase) - 44-147 U/L</li>
+                    <li>Total Bilirubin - 0.3-1.2 mg/dL</li>
+                    <li>Direct Bilirubin - <0.3 mg/dL</li>
+                    <li>Albumin - 3.5-5.0 g/dL</li>
+                    <li>Total Protein - 6.3-7.9 g/dL</li>
+
+
+                    <h4>Coagulation Profile:</h4>
+                    <li>Prothrombin Time (PT) - 11-13.5 seconds</li>
+                    <li>INR (International Normalized Ratio) - 0.9-1.1</li>
+                    <li>Activated Partial Thromboplastin Time (aPTT) - 25-35 seconds</li>
+
+
+                    <h4>Synthetic Function Tests:</h4>
+                    <li>Factor V level - indicator of hepatic synthesis</li>
+                    <li>Cholinesterase activity</li>
+                    <li>Pre-albumin level</li>
+
+
+                    <h4>Liver Ultrasound:</h4>
+                    <li>Assess liver size and echotexture</li>
+                    <li>Evaluate for steatosis (fatty liver)</li>
+                    <li>Check for masses or cysts</li>
+                    <li>Measure portal vein diameter and flow</li>
+                    <li>Assess gallbladder and bile ducts</li>
+
+
+                    <h4>Liver Biopsy (if indicated):</h4>
+                    <li>Percutaneous or transjugular approach</li>
+                    <li>Obtain at least 1.5cm tissue core</li>
+                    <li>Fix in formalin and paraffin embedding</li>
+                    <li>Stain with H&E, trichrome, iron, PAS</li>
+                    <li>Grade steatosis (0-3), inflammation (0-4), fibrosis (0-4)</li>
+                </ol>
+                <div class="procedure-note">
+                    <h4><i class="fas fa-exclamation-circle"></i> Critical Notes:</h4>
+                    <ul>
+                        <li>Acceptable donor criteria: AST/ALT < 2x upper limit normal</li>
+                        <li>Total bilirubin < 2.0 mg/dL</li>
+                        <li>INR ≤ 1.5</li>
+                        <li>No significant steatosis (<30% macrovesicular)</li>
+                        <li>No cirrhosis or advanced fibrosis on biopsy</li>
+                        <li>No portal hypertension (splenomegaly, varices)</li>
+                        <li>Age ≤ 70 years for standard criteria donors</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <h2>Blood Type Compatibility Matrix</h2>
+            <div class="compatibility-matrix">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Donor Blood Type</th>
+                            <th>Can Donate To</th>
+                            <th>Can Receive From</th>
+                            <th>Universal Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>O-</strong></td>
+                            <td class="compatible">Everyone (Universal Donor)</td>
+                            <td class="incompatible">O- only</td>
+                            <td>Universal Donor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>O+</strong></td>
+                            <td class="compatible">O+, A+, B+, AB+</td>
+                            <td class="partial">O+, O-</td>
+                            <td>Most Common</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A-</strong></td>
+                            <td class="compatible">A-, A+, AB-, AB+</td>
+                            <td class="partial">A-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>A+</strong></td>
+                            <td class="compatible">A+, AB+</td>
+                            <td class="partial">A+, A-, O+, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B-</strong></td>
+                            <td class="compatible">B-, B+, AB-, AB+</td>
+                            <td class="partial">B-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B+</strong></td>
+                            <td class="compatible">B+, AB+</td>
+                            <td class="partial">B+, B-, O+, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AB-</strong></td>
+                            <td class="compatible">AB-, AB+</td>
+                            <td class="partial">AB-, A-, B-, O-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AB+</strong></td>
+                            <td class="incompatible">AB+ only</td>
+                            <td class="compatible">Everyone (Universal Recipient)</td>
+                            <td>Universal Recipient</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h2>Why This Test Matters</h2>
+            <p>Blood type incompatibility is the most common cause of hyperacute rejection in organ transplantation.
+                This test must be completed before any transplant procedure can proceed.</p>
+
+
+            <div class="action-buttons">
+                <button class="register-btn" onclick="window.location.href='donor-registration.html'">
+                    <i class="fas fa-user-plus"></i>
+                    Register as Donor
+                </button>
+                <a href="index.html#compatibility" class="secondary-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Tests
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+</html>

@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration - OrganMatch </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Registration Specific Styles */
+        .registration-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+       
+        .registration-form {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-elevation-medium);
+        }
+       
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+       
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+       
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+       
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+       
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+       
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+       
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+       
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.1);
+        }
+       
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+       
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+       
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+       
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+       
+        .submit-btn {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--transition-normal);
+        }
+       
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 150, 0.3);
+        }
+       
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            flex-direction: column;
+        }
+       
+        .loading-screen.active {
+            display: flex;
+        }
+       
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+       
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            animation: spin 1s linear infinite;
+        }
+       
+        .match-found, .no-match {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid;
+            display: none;
+        }
+       
+        .match-found {
+            border-color: var(--success);
+            background: rgba(40, 167, 69, 0.05);
+        }
+       
+        .no-match {
+            border-color: var(--warning);
+            background: rgba(255, 193, 7, 0.05);
+        }
+       
+        .match-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+       
+        .match-header i {
+            font-size: 2rem;
+        }
+       
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+       
+        .detail-card {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+       
+        .detail-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+       
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="medical-nav">
+        <div class="nav-container">
+            <div class="logo" data-interactive>
+                <div class="pulse-indicator"></div>
+                <i class="fas fa-heartbeat"></i>
+                <span>Organ<span class="match-gradient">Match</span>AI</span>
+            </div>
+           
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="index.html#compatibility" class="nav-link"><i class="fas fa-dna"></i> Compatibility</a>
+                    <a href="index.html#donor" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donor Portal</a>
+                    <a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a>
+                </div>
+            </div>
+           
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Registration Form -->
+    <div class="registration-container">
+        <div class="section-header">
+            <h2 class="section-title">Become an Organ Donor</h2>
+            <p class="section-subtitle">Register as a donor and save lives. Your details will be matched with patients in need.</p>
+        </div>
+       
+        <form id="donorRegistration" class="registration-form">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age" class="required">Age</label>
+                        <input type="number" id="age" name="age" required min="18" max="70" placeholder="30">
+                    </div>
+                </div>
+               
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender" class="required">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGroup" class="required">Blood Group</label>
+                        <select id="bloodGroup" name="bloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+               
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="weight" class="required">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="40" max="150" placeholder="70">
+                    </div>
+                    <div class="form-group">
+                        <label for="height" class="required">Height (cm)</label>
+                        <input type="number" id="height" name="height" required min="140" max="220" placeholder="175">
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Medical Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-heartbeat"></i> Medical Information</h3>
+               
+                <div class="form-group">
+                    <label class="required">Which organs can you donate?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_kidney" name="organs" value="kidney">
+                            <label for="organ_kidney">Kidney</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_liver" name="organs" value="liver">
+                            <label for="organ_liver">Liver (partial)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_heart" name="organs" value="heart">
+                            <label for="organ_heart">Heart</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_lungs" name="organs" value="lungs">
+                            <label for="organ_lungs">Lungs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_pancreas" name="organs" value="pancreas">
+                            <label for="organ_pancreas">Pancreas</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="organ_eyes" name="organs" value="eyes">
+                            <label for="organ_eyes">Eyes (Corneas)</label>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hlaType" class="required">HLA Type (if known)</label>
+                        <input type="text" id="hlaType" name="hlaType" placeholder="A2, B7, DR4">
+                        <small style="color: var(--text-tertiary); font-size: 0.85rem;">Leave blank if unknown</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="medicalHistory">Medical History</label>
+                        <textarea id="medicalHistory" name="medicalHistory" rows="3" placeholder="Any past illnesses, surgeries, or current medications"></textarea>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Contact Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-address-card"></i> Contact Information</h3>
+               
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                    </div>
+                </div>
+               
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address" class="required">Address</label>
+                        <input type="text" id="address" name="address" required placeholder="123 Main St, City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Name and phone number">
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Consent Section -->
+            <div class="form-section">
+                <h3><i class="fas fa-file-signature"></i> Consent & Agreement</h3>
+               
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentMedical" name="consentMedical" required>
+                        <label for="consentMedical" class="required">
+                            I consent to medical testing and evaluation for organ donation
+                        </label>
+                    </div>
+                </div>
+               
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="consentContact" name="consentContact" required>
+                        <label for="consentContact" class="required">
+                            I agree to be contacted when a potential match is found
+                        </label>
+                    </div>
+                </div>
+               
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
+                        <label for="privacyPolicy" class="required">
+                            I have read and agree to the Privacy Policy
+                        </label>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-search"></i>
+                    Check for Matches
+                </button>
+            </div>
+        </form>
+       
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Searching for Matching Patients...</h3>
+                <p>Please wait while we search our database for compatible recipients</p>
+            </div>
+        </div>
+       
+        <!-- Match Found Section -->
+        <div class="match-found" id="matchFound">
+            <div class="match-header">
+                <i class="fas fa-heart-circle-check" style="color: var(--success);"></i>
+                <div>
+                    <h2>🎉 Potential Match Found!</h2>
+                    <p>Your details match a patient in urgent need</p>
+                </div>
+            </div>
+           
+            <div id="matchDetails">
+                <!-- Will be populated by JavaScript -->
+            </div>
+           
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button class="submit-btn" id="contactPatient">
+                    <i class="fas fa-phone"></i>
+                    Contact Transplant Team
+                </button>
+                <button class="secondary-btn" id="saveDetails">
+                    <i class="fas fa-download"></i>
+                    Save Patient Details
+                </button>
+            </div>
+        </div>
+       
+        <!-- No Match Section -->
+        <div class="no-match" id="noMatch">
+            <div class="match-header">
+                <i class="fas fa-clock" style="color: var(--warning);"></i>
+                <div>
+                    <h2>⏳ No Immediate Match Found</h2>
+                    <p>Your details have been added to our donor registry</p>
+                </div>
+            </div>
+           
+            <div class="detail-card">
+                <h4>What happens next?</h4>
+                <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 1.5rem;">
+                    <li>Your profile is now active in our donor database</li>
+                    <li>We will search for matches 24/7</li>
+                    <li>You will receive an SMS/email when a match is found</li>
+                    <li>Our transplant coordinator will contact you</li>
+                    <li>You can update your details anytime</li>
+                </ul>
+            </div>
+           
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-tertiary); border-radius: var(--radius-md);">
+                <h4 style="color: var(--primary); margin-bottom: 0.75rem;">Important Information</h4>
+                <p style="color: var(--text-secondary);">
+                    Your details are securely stored and will only be used for matching purposes.
+                    You will be contacted directly by our medical team if a potential match is found.
+                    There is no obligation to proceed with donation until all medical evaluations are complete.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Patient Database Simulation -->
+    <script>
+        // Sample patient database (20 patients)
+        const patientDatabase = [
+            {
+                id: "PAT001",
+                name: "Robert Chen",
+                age: 45,
+                gender: "male",
+                bloodGroup: "O+",
+                weight: 75,
+                height: 178,
+                organNeeded: "kidney",
+                urgency: "Critical",
+                waitingTime: "2 months",
+                location: "New York",
+                contact: "Dr. Smith - (555) 123-4567",
+                hospital: "NYC Medical Center",
+                condition: "End-stage renal disease",
+                matchScore: 98,
+                hlaType: "A2, B7, DR4"
+            },
+            {
+                id: "PAT002",
+                name: "Sarah Johnson",
+                age: 32,
+                gender: "female",
+                bloodGroup: "A-",
+                weight: 62,
+                height: 165,
+                organNeeded: "liver",
+                urgency: "High",
+                waitingTime: "1 month",
+                location: "Los Angeles",
+                contact: "Dr. Lee - (555) 987-6543",
+                hospital: "LA General Hospital",
+                condition: "Acute liver failure",
+                matchScore: 92,
+                hlaType: "A1, B8, DR3"
+            },
+            {
+                id: "PAT003",
+                name: "Michael Brown",
+                age: 58,
+                gender: "male",
+                bloodGroup: "B+",
+                weight: 82,
+                height: 180,
+                organNeeded: "heart",
+                urgency: "Critical",
+                waitingTime: "3 weeks",
+                location: "Chicago",
+                contact: "Dr. Wilson - (555) 456-7890",
+                hospital: "Chicago Heart Institute",
+                condition: "Cardiomyopathy",
+                matchScore: 87,
+                hlaType: "A3, B7, DR4"
+            },
+            {
+                id: "PAT004",
+                name: "Emma Davis",
+                age: 28,
+                gender: "female",
+                bloodGroup: "AB+",
+                weight: 58,
+                height: 160,
+                organNeeded: "lungs",
+                urgency: "High",
+                waitingTime: "6 months",
+                location: "Houston",
+                contact: "Dr. Garcia - (555) 234-5678",
+                hospital: "Texas Pulmonary Center",
+                condition: "Cystic fibrosis",
+                matchScore: 85,
+                hlaType: "A2, B44, DR7"
+            },
+            {
+                id: "PAT005",
+                name: "David Wilson",
+                age: 50,
+                gender: "male",
+                bloodGroup: "O-",
+                weight: 70,
+                height: 175,
+                organNeeded: "kidney",
+                urgency: "Medium",
+                waitingTime: "8 months",
+                location: "Miami",
+                contact: "Dr. Martinez - (555) 345-6789",
+                hospital: "Florida Kidney Center",
+                condition: "Polycystic kidney disease",
+                matchScore: 95,
+                hlaType: "A1, B8, DR3"
+            },
+            {
+                id: "PAT006",
+                name: "Lisa Anderson",
+                age: 38,
+                gender: "female",
+                bloodGroup: "A+",
+                weight: 65,
+                height: 168,
+                organNeeded: "pancreas",
+                urgency: "High",
+                waitingTime: "4 months",
+                location: "Seattle",
+                contact: "Dr. Taylor - (555) 567-8901",
+                hospital: "Seattle Medical Center",
+                condition: "Type 1 diabetes",
+                matchScore: 90,
+                hlaType: "A24, B35, DR11"
+            },
+            {
+                id: "PAT007",
+                name: "James Miller",
+                age: 62,
+                gender: "male",
+                bloodGroup: "B-",
+                weight: 78,
+                height: 172,
+                organNeeded: "liver",
+                urgency: "Critical",
+                waitingTime: "2 weeks",
+                location: "Boston",
+                contact: "Dr. Clark - (555) 678-9012",
+                hospital: "Boston General Hospital",
+                condition: "Alcoholic cirrhosis",
+                matchScore: 88,
+                hlaType: "A11, B27, DR1"
+            },
+            {
+                id: "PAT008",
+                name: "Olivia Taylor",
+                age: 25,
+                gender: "female",
+                bloodGroup: "O+",
+                weight: 55,
+                height: 162,
+                organNeeded: "kidney",
+                urgency: "High",
+                waitingTime: "5 months",
+                location: "San Francisco",
+                contact: "Dr. Harris - (555) 789-0123",
+                hospital: "UCSF Medical Center",
+                condition: "Glomerulonephritis",
+                matchScore: 96,
+                hlaType: "A2, B7, DR4"
+            },
+            {
+                id: "PAT009",
+                name: "William Moore",
+                age: 55,
+                gender: "male",
+                bloodGroup: "A+",
+                weight: 85,
+                height: 185,
+                organNeeded: "heart",
+                urgency: "Medium",
+                waitingTime: "1 year",
+                location: "Dallas",
+                contact: "Dr. Walker - (555) 890-1234",
+                hospital: "Texas Heart Institute",
+                condition: "Coronary artery disease",
+                matchScore: 82,
+                hlaType: "A3, B7, DR4"
+            },
+            {
+                id: "PAT010",
+                name: "Sophia Jackson",
+                age: 42,
+                gender: "female",
+                bloodGroup: "AB-",
+                weight: 60,
+                height: 158,
+                organNeeded: "lungs",
+                urgency: "Critical",
+                waitingTime: "3 weeks",
+                location: "Phoenix",
+                contact: "Dr. King - (555) 901-2345",
+                hospital: "Arizona Pulmonary",
+                condition: "Pulmonary fibrosis",
+                matchScore: 83,
+                hlaType: "A29, B44, DR7"
+            },
+            {
+                id: "PAT011",
+                name: "Daniel Martin",
+                age: 35,
+                gender: "male",
+                bloodGroup: "O+",
+                weight: 72,
+                height: 177,
+                organNeeded: "kidney",
+                urgency: "High",
+                waitingTime: "7 months",
+                location: "Atlanta",
+                contact: "Dr. Scott - (555) 012-3456",
+                hospital: "Emory Hospital",
+                condition: "Diabetic nephropathy",
+                matchScore: 94,
+                hlaType: "A2, B7, DR4"
+            },
+            {
+                id: "PAT012",
+                name: "Ava Lee",
+                age: 29,
+                gender: "female",
+                bloodGroup: "B+",
+                weight: 59,
+                height: 163,
+                organNeeded: "liver",
+                urgency: "Medium",
+                waitingTime: "9 months",
+                location: "Denver",
+                contact: "Dr. Adams - (555) 123-4567",
+                hospital: "Denver Medical Center",
+                condition: "Primary biliary cholangitis",
+                matchScore: 89,
+                hlaType: "A1, B8, DR3"
+            },
+            {
+                id: "PAT013",
+                name: "Matthew White",
+                age: 48,
+                gender: "male",
+                bloodGroup: "A-",
+                weight: 79,
+                height: 182,
+                organNeeded: "heart",
+                urgency: "Critical",
+                waitingTime: "1 month",
+                location: "Philadelphia",
+                contact: "Dr. Baker - (555) 234-5678",
+                hospital: "Penn Medicine",
+                condition: "Congenital heart disease",
+                matchScore: 86,
+                hlaType: "A3, B7, DR4"
+            },
+            {
+                id: "PAT014",
+                name: "Isabella Harris",
+                age: 31,
+                gender: "female",
+                bloodGroup: "O-",
+                weight: 64,
+                height: 166,
+                organNeeded: "kidney",
+                urgency: "High",
+                waitingTime: "6 months",
+                location: "San Diego",
+                contact: "Dr. Nelson - (555) 345-6789",
+                hospital: "UCSD Medical Center",
+                condition: "Lupus nephritis",
+                matchScore: 97,
+                hlaType: "A2, B7, DR4"
+            },
+            {
+                id: "PAT015",
+                name: "Christopher Clark",
+                age: 52,
+                gender: "male",
+                bloodGroup: "AB+",
+                weight: 81,
+                height: 179,
+                organNeeded: "lungs",
+                urgency: "Medium",
+                waitingTime: "11 months",
+                location: "Detroit",
+                contact: "Dr. Carter - (555) 456-7890",
+                hospital: "Henry Ford Hospital",
+                condition: "COPD",
+                matchScore: 84,
+                hlaType: "A24, B35, DR11"
+            },
+            {
+                id: "PAT016",
+                name: "Mia Lewis",
+                age: 26,
+                gender: "female",
+                bloodGroup: "A+",
+                weight: 57,
+                height: 161,
+                organNeeded: "pancreas",
+                urgency: "High",
+                waitingTime: "5 months",
+                location: "Portland",
+                contact: "Dr. Mitchell - (555) 567-8901",
+                hospital: "OHSU Hospital",
+                condition: "Type 1 diabetes complications",
+                matchScore: 91,
+                hlaType: "A1, B8, DR3"
+            },
+            {
+                id: "PAT017",
+                name: "Andrew Walker",
+                age: 44,
+                gender: "male",
+                bloodGroup: "B+",
+                weight: 76,
+                height: 176,
+                organNeeded: "liver",
+                urgency: "Critical",
+                waitingTime: "4 weeks",
+                location: "Las Vegas",
+                contact: "Dr. Perez - (555) 678-9012",
+                hospital: "Sunrise Hospital",
+                condition: "Hepatitis C cirrhosis",
+                matchScore: 87,
+                hlaType: "A11, B27, DR1"
+            },
+            {
+                id: "PAT018",
+                name: "Charlotte Hall",
+                age: 39,
+                gender: "female",
+                bloodGroup: "O+",
+                weight: 63,
+                height: 164,
+                organNeeded: "kidney",
+                urgency: "Medium",
+                waitingTime: "10 months",
+                location: "Orlando",
+                contact: "Dr. Young - (555) 789-0123",
+                hospital: "Orlando Health",
+                condition: "Hypertensive nephrosclerosis",
+                matchScore: 93,
+                hlaType: "A2, B7, DR4"
+            },
+            {
+                id: "PAT019",
+                name: "Joshua Allen",
+                age: 56,
+                gender: "male",
+                bloodGroup: "A+",
+                weight: 83,
+                height: 181,
+                organNeeded: "heart",
+                urgency: "High",
+                waitingTime: "3 months",
+                location: "San Antonio",
+                contact: "Dr. King - (555) 890-1234",
+                hospital: "Methodist Hospital",
+                condition: "Valvular heart disease",
+                matchScore: 85,
+                hlaType: "A3, B7, DR4"
+            },
+            {
+                id: "PAT020",
+                name: "Amelia Young",
+                age: 33,
+                gender: "female",
+                bloodGroup: "B-",
+                weight: 61,
+                height: 159,
+                organNeeded: "lungs",
+                urgency: "Critical",
+                waitingTime: "2 months",
+                location: "Baltimore",
+                contact: "Dr. Wright - (555) 901-2345",
+                hospital: "Johns Hopkins Hospital",
+                condition: "Cystic fibrosis exacerbation",
+                matchScore: 82,
+                hlaType: "A29, B44, DR7"
+            }
+        ];
+
+
+        // Enhanced matching algorithm
+        class DonorMatcher {
+            constructor(donorData, patientDatabase) {
+                this.donor = donorData;
+                this.patients = patientDatabase;
+            }
+
+
+            // Calculate compatibility score (0-100)
+            calculateMatchScore(donor, patient) {
+                let score = 0;
+               
+                // 1. Blood group compatibility (40 points)
+                const bloodCompatible = this.checkBloodCompatibility(donor.bloodGroup, patient.bloodGroup);
+                if (bloodCompatible) score += 40;
+               
+                // 2. Age compatibility (20 points)
+                const ageDiff = Math.abs(donor.age - patient.age);
+                if (ageDiff <= 10) score += 20;
+                else if (ageDiff <= 20) score += 15;
+                else if (ageDiff <= 30) score += 10;
+                else score += 5;
+               
+                // 3. Weight compatibility (15 points)
+                const weightDiff = Math.abs(donor.weight - patient.weight);
+                const weightRatio = Math.min(donor.weight, patient.weight) / Math.max(donor.weight, patient.weight);
+                if (weightRatio >= 0.9) score += 15;
+                else if (weightRatio >= 0.8) score += 12;
+                else if (weightRatio >= 0.7) score += 8;
+                else score += 5;
+               
+                // 4. Organ match (25 points)
+                if (donor.organs.includes(patient.organNeeded)) {
+                    score += 25;
+                }
+               
+                // 5. HLA matching bonus (if HLA is provided)
+                if (donor.hlaType && patient.hlaType && this.checkHLAMatch(donor.hlaType, patient.hlaType)) {
+                    score += 10; // Bonus for HLA match
+                }
+               
+                return Math.min(100, score);
+            }
+
+
+            checkBloodCompatibility(donorBlood, patientBlood) {
+                const compatibilityMatrix = {
+                    'O-': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
+                    'O+': ['O+', 'A+', 'B+', 'AB+'],
+                    'A-': ['A-', 'A+', 'AB-', 'AB+'],
+                    'A+': ['A+', 'AB+'],
+                    'B-': ['B-', 'B+', 'AB-', 'AB+'],
+                    'B+': ['B+', 'AB+'],
+                    'AB-': ['AB-', 'AB+'],
+                    'AB+': ['AB+']
+                };
+                return compatibilityMatrix[donorBlood]?.includes(patientBlood) || false;
+            }
+
+
+            checkHLAMatch(donorHLA, patientHLA) {
+                // Simplified HLA matching - in reality, this would be much more complex
+                const donorHLAs = donorHLA.split(',').map(h => h.trim());
+                const patientHLAs = patientHLA.split(',').map(h => h.trim());
+               
+                let matches = 0;
+                donorHLAs.forEach(donorH => {
+                    if (patientHLAs.includes(donorH)) matches++;
+                });
+               
+                return matches >= 2; // At least 2 HLA matches
+            }
+
+
+            findMatches() {
+                const matches = [];
+               
+                this.patients.forEach(patient => {
+                    const matchScore = this.calculateMatchScore(this.donor, patient);
+                   
+                    if (matchScore >= 80) { // Only show high-probability matches
+                        matches.push({
+                            patient,
+                            matchScore,
+                            compatibilityLevel: this.getCompatibilityLevel(matchScore)
+                        });
+                    }
+                });
+               
+                // Sort by match score (highest first)
+                matches.sort((a, b) => b.matchScore - a.matchScore);
+               
+                return matches.slice(0, 3); // Return top 3 matches
+            }
+
+
+            getCompatibilityLevel(score) {
+                if (score >= 95) return 'Excellent';
+                if (score >= 90) return 'Very Good';
+                if (score >= 85) return 'Good';
+                if (score >= 80) return 'Acceptable';
+                return 'Poor';
+            }
+        }
+
+
+        // Form submission handler
+        document.getElementById('donorRegistration').addEventListener('submit', function(e) {
+            e.preventDefault();
+           
+            // Collect form data
+            const formData = {
+                name: document.getElementById('fullName').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                bloodGroup: document.getElementById('bloodGroup').value,
+                weight: parseFloat(document.getElementById('weight').value),
+                height: parseFloat(document.getElementById('height').value),
+                hlaType: document.getElementById('hlaType').value,
+                organs: Array.from(document.querySelectorAll('input[name="organs"]:checked')).map(cb => cb.value),
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                medicalHistory: document.getElementById('medicalHistory').value,
+                timestamp: new Date().toISOString()
+            };
+           
+            // Validate form
+            if (!formData.organs || formData.organs.length === 0) {
+                alert('Please select at least one organ you can donate.');
+                return;
+            }
+           
+            // Show loading screen
+            document.getElementById('loadingScreen').classList.add('active');
+           
+            // Hide previous results
+            document.getElementById('matchFound').style.display = 'none';
+            document.getElementById('noMatch').style.display = 'none';
+           
+            // Simulate searching (2-3 seconds delay for realism)
+            setTimeout(() => {
+                // Create matcher instance
+                const matcher = new DonorMatcher(formData, patientDatabase);
+                const matches = matcher.findMatches();
+               
+                // Hide loading screen
+                document.getElementById('loadingScreen').classList.remove('active');
+               
+                if (matches.length > 0) {
+                    displayMatches(matches, formData);
+                } else {
+                    displayNoMatch(formData);
+                }
+               
+                // Store donor data in localStorage
+                saveDonorData(formData);
+               
+            }, 2500);
+        });
+       
+        function displayMatches(matches, donorData) {
+            const matchContainer = document.getElementById('matchDetails');
+            let html = '';
+           
+            matches.forEach((match, index) => {
+                const patient = match.patient;
+                html += `
+                    <div class="match-details">
+                        <div class="detail-card">
+                            <h4>Patient Information</h4>
+                            <p><strong>Name:</strong> ${patient.name}</p>
+                            <p><strong>Age:</strong> ${patient.age} years</p>
+                            <p><strong>Gender:</strong> ${patient.gender}</p>
+                            <p><strong>Blood Group:</strong> ${patient.bloodGroup}</p>
+                            <p><strong>Required Organ:</strong> ${patient.organNeeded}</p>
+                        </div>
+                       
+                        <div class="detail-card">
+                            <h4>Medical Details</h4>
+                            <p><strong>Condition:</strong> ${patient.condition}</p>
+                            <p><strong>Urgency:</strong> <span style="color: ${patient.urgency === 'Critical' ? 'var(--danger)' : 'var(--warning)'}">${patient.urgency}</span></p>
+                            <p><strong>Waiting Time:</strong> ${patient.waitingTime}</p>
+                            <p><strong>Hospital:</strong> ${patient.hospital}</p>
+                            <p><strong>Location:</strong> ${patient.location}</p>
+                        </div>
+                       
+                        <div class="detail-card">
+                            <h4>Compatibility & Contact</h4>
+                            <p><strong>Match Score:</strong> <span style="color: var(--success); font-weight: 800;">${match.matchScore}%</span></p>
+                            <p><strong>Compatibility:</strong> ${match.compatibilityLevel}</p>
+                            <p><strong>HLA Type:</strong> ${patient.hlaType}</p>
+                            <p><strong>Contact:</strong> ${patient.contact}</p>
+                            <p><strong>Patient ID:</strong> ${patient.id}</p>
+                        </div>
+                    </div>
+                   
+                    ${index < matches.length - 1 ? '<hr style="margin: 2rem 0; border-color: var(--border-color);">' : ''}
+                `;
+            });
+           
+            matchContainer.innerHTML = html;
+            document.getElementById('matchFound').style.display = 'block';
+           
+            // Scroll to results
+            document.getElementById('matchFound').scrollIntoView({ behavior: 'smooth' });
+           
+            // Add contact button functionality
+            document.getElementById('contactPatient').addEventListener('click', function() {
+                const patient = matches[0].patient;
+                alert(`Transplant team has been notified!\n\nContact Details:\n${patient.contact}\n\nOur coordinator will contact you within 24 hours to discuss next steps.`);
+               
+                // Simulate sending SMS/Email
+                simulateNotification(donorData, patient);
+            });
+           
+            // Add save details functionality
+            document.getElementById('saveDetails').addEventListener('click', function() {
+                const dataToSave = {
+                    donor: donorData,
+                    matches: matches,
+                    date: new Date().toISOString()
+                };
+               
+                const blob = new Blob([JSON.stringify(dataToSave, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `organ-match-${Date.now()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+               
+                alert('Patient details have been saved to your device.');
+            });
+        }
+       
+        function displayNoMatch(donorData) {
+            document.getElementById('noMatch').style.display = 'block';
+            document.getElementById('noMatch').scrollIntoView({ behavior: 'smooth' });
+           
+            // Store in waiting list
+            addToWaitingList(donorData);
+        }
+       
+        function saveDonorData(donorData) {
+            let donors = JSON.parse(localStorage.getItem('organMatchDonors') || '[]');
+            donors.push({
+                ...donorData,
+                id: 'DON' + Date.now(),
+                registered: new Date().toISOString()
+            });
+            localStorage.setItem('organMatchDonors', JSON.stringify(donors));
+        }
+       
+        function addToWaitingList(donorData) {
+            let waitingList = JSON.parse(localStorage.getItem('organMatchWaitingList') || '[]');
+            waitingList.push({
+                ...donorData,
+                id: 'WL' + Date.now(),
+                added: new Date().toISOString(),
+                notified: false
+            });
+            localStorage.setItem('organMatchWaitingList', JSON.stringify(waitingList));
+        }
+       
+        function simulateNotification(donor, patient) {
+            // Simulate sending SMS
+            console.log(`📱 SMS sent to ${donor.phone}:`);
+            console.log(`URGENT ORGAN MATCH FOUND!\nPatient: ${patient.name}\nOrgan needed: ${patient.organNeeded}\nHospital: ${patient.hospital}\nContact: ${patient.contact}\n\nPlease contact transplant team immediately.`);
+           
+            // Simulate sending Email
+            console.log(`📧 Email sent to ${donor.email}:`);
+            console.log(`Subject: URGENT: Organ Match Found for Patient ${patient.name}\n\nDear ${donor.name},\n\nA potential match has been found! Please contact our transplant coordinator at ${patient.contact} immediately.\n\nPatient Details:\n- Name: ${patient.name}\n- Age: ${patient.age}\n- Condition: ${patient.condition}\n- Hospital: ${patient.hospital}\n\nThis is an urgent medical matter.\n\nSincerely,\nOrganMatch AI Team`);
+           
+            // Update waiting list status
+            let waitingList = JSON.parse(localStorage.getItem('organMatchWaitingList') || '[]');
+            const matchIndex = waitingList.findIndex(item => item.phone === donor.phone);
+            if (matchIndex !== -1) {
+                waitingList[matchIndex].notified = true;
+                waitingList[matchIndex].matchedPatient = patient.id;
+                waitingList[matchIndex].notificationDate = new Date().toISOString();
+                localStorage.setItem('organMatchWaitingList', JSON.stringify(waitingList));
+            }
+        }
+       
+        // Initialize form with sample data for testing
+        function initializeFormWithSampleData() {
+            // Only pre-fill if form is empty and we're on localhost for testing
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                document.getElementById('fullName').value = 'John Smith';
+                document.getElementById('age').value = '35';
+                document.getElementById('gender').value = 'male';
+                document.getElementById('bloodGroup').value = 'O+';
+                document.getElementById('weight').value = '72';
+                document.getElementById('height').value = '175';
+                document.getElementById('hlaType').value = 'A2, B7, DR4';
+                document.getElementById('organ_kidney').checked = true;
+                document.getElementById('email').value = 'test@example.com';
+                document.getElementById('phone').value = '+1 (555) 123-4567';
+                document.getElementById('address').value = '123 Test St, City, Country';
+                document.getElementById('consentMedical').checked = true;
+                document.getElementById('consentContact').checked = true;
+                document.getElementById('privacyPolicy').checked = true;
+            }
+        }
+       
+        // Call initialization when page loads
+        document.addEventListener('DOMContentLoaded', initializeFormWithSampleData);
+    </script>
+</body>
+</html>
+
